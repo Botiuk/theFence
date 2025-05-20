@@ -26,18 +26,18 @@ gem 'bcrypt', '3.1.20'
 gem 'tzinfo-data', '1.2024.2', platforms: %i[windows jruby]
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
-gem 'solid_cable', '3.0.7'
+gem 'solid_cable', '3.0.8'
 gem 'solid_cache', '1.0.7'
-gem 'solid_queue', '1.1.4'
+gem 'solid_queue', '1.1.5'
 
 # Reduces boot times through caching; required in config/boot.rb
-gem 'bootsnap', '1.18.4', require: false
+gem 'bootsnap', '1.18.6', require: false
 
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
-gem 'kamal', '2.5.3', require: false
+gem 'kamal', '2.6.1', require: false
 
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
-gem 'thruster', '0.1.12', require: false
+gem 'thruster', '0.1.13', require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
@@ -57,7 +57,7 @@ group :development, :test do
   gem 'debug', '1.10.0', platforms: %i[mri windows], require: 'debug/prelude'
 
   # Testing framework
-  gem 'rspec-rails', '7.1.1'
+  gem 'rspec-rails', '8.0.0'
   # Fixtures replacement with a straightforward definition syntax
   gem 'factory_bot_rails', '6.4.4'
   # Library for generating fake data
@@ -69,16 +69,16 @@ group :development do
   gem 'web-console', '4.2.1'
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
-  gem 'brakeman', '7.0.0', require: false
+  gem 'brakeman', '7.0.2', require: false
 
   # RuboCop is a Ruby code style checking and code formatting tool.
-  gem 'rubocop', '1.75.1', require: false
+  gem 'rubocop', '1.75.6', require: false
   # Automatic Rails code style checking tool.
-  gem 'rubocop-rails', '2.30.3', require: false
+  gem 'rubocop-rails', '2.32.0', require: false
   # A collection of RuboCop cops to check for performance optimizations in Ruby code.
-  gem 'rubocop-performance', '1.24.0', require: false
+  gem 'rubocop-performance', '1.25.0', require: false
   # Code style checking for RSpec files
-  gem 'rubocop-rspec', '3.5.0', require: false
+  gem 'rubocop-rspec', '3.6.0', require: false
   gem 'rubocop-rspec_rails', '2.31.0', require: false
   # Code style checking for factory_bot files
   gem 'rubocop-factory_bot', '2.27.1', require: false
