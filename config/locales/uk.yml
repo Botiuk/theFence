@@ -1,3 +1,8 @@
 uk:
   appname: "Паркан"
   author: "Svitlana Botiuk"
+
+  navigation:
+    login: "Увійти"
+    logout: "Вийти"
+    edit_profile: "Редагувати профіль"
