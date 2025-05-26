@@ -6,3 +6,25 @@ uk:
     login: "Увійти"
     logout: "Вийти"
     edit_profile: "Редагувати профіль"
+
+  activerecord:
+    attributes:
+      chanel:
+        name: "Назва каналу"
+        description: "Опис каналу"
+        chanel_type: "Тип каналу"
+        chanel_types:
+          public_chanel: "Публічний"
+          private_chanel: "Приватний"
+        invite_type: "Запрошення"
+        invite_types:
+          free: "Без запрошення"
+          with_invite: "З запрошенням"
+        message_type: "Тип повідомлень"
+        message_types:
+          with_author: "Вказувати автора"
+          anonimus: "Анонімні"
+        chanel_status: "Статус каналу"
+        chanel_statuses:
+          active: "Активний"
+          baned: "Забанений"
