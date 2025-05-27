@@ -28,3 +28,9 @@ uk:
         chanel_statuses:
           active: "Активний"
           baned: "Забанений"
+      chanel_user:
+        user_role_in_chanel: "Роль користувача на каналі"
+        user_role_in_chanels:
+          chanel_user: "Користувач"
+          chanel_admin: "Адміністратор"
+          chanel_moderator: "Модератор"

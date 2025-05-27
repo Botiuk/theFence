@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_26_062732) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_27_083840) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "chanel_users", force: :cascade do |t|
+    t.bigint "chanel_id", null: false
+    t.bigint "user_id", null: false
+    t.integer "user_role_in_chanel", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chanel_id"], name: "index_chanel_users_on_chanel_id"
+    t.index ["user_id", "chanel_id"], name: "index_chanel_users_on_user_id_and_chanel_id", unique: true
+    t.index ["user_id"], name: "index_chanel_users_on_user_id"
+  end
 
   create_table "chanels", force: :cascade do |t|
     t.string "name", null: false
@@ -38,4 +49,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_26_062732) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "chanel_users", "chanels"
+  add_foreign_key "chanel_users", "users"
 end

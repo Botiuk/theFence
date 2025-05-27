@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Chanel < ApplicationRecord
+  has_many :chanel_users, dependent: :destroy
+
   enum :chanel_type, { public_chanel: 0, private_chanel: 1 }, default: :public_chanel
   enum :invite_type, { free: 0, with_invite: 1 }, default: :free
   enum :message_type, { with_author: 0, anonimus: 1 }, default: :with_author
