@@ -2,6 +2,11 @@ Layout/LineLength:
   Exclude:
     - 'config/initializers/devise.rb'
 
+Metrics/AbcSize:
+  Exclude:
+    - 'app/models/ability.rb'
+
 Metrics/MethodLength:
   Exclude:
     - 'db/migrate/20250521085245_devise_create_users.rb'
+    - 'app/models/ability.rb'
