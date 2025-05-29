@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 FactoryBot.define do
-  factory :chanel_user do
-    chanel { FactoryBot.create(:chanel) }
+  factory :channel_user do
+    channel { FactoryBot.create(:channel) }
     user { FactoryBot.create(:user) }
   end
 end

@@ -10,3 +10,11 @@ Metrics/MethodLength:
   Exclude:
     - 'db/migrate/20250521085245_devise_create_users.rb'
     - 'app/models/ability.rb'
+
+RSpec/RepeatedExample:
+  Exclude:
+    - 'spec/requests/channels_spec.rb'
+
+RSpec/ExampleLength:
+  Exclude:
+    - 'spec/requests/channels_spec.rb'

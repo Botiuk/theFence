@@ -1,0 +1,16 @@
+<div class="row mb-2">
+    <div class="col"><h4><%= t('.title') %></h4></div>
+    <div class="col text-end">
+        <%= link_to t('button.add.channel'), new_channel_path, :method => :post, class: "btn btn-outline-secondary" %>
+    </div>
+</div>
+
+<% if @channels.present? %>
+    <div class="row">
+        <% @channels.each do |channel| %>
+            <%= render channel %>
+        <% end %>
+    </div>
+
+    <%= render 'shared/pagy' %>
+<% end %>

@@ -14,27 +14,27 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_27_083840) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
-  create_table "chanel_users", force: :cascade do |t|
-    t.bigint "chanel_id", null: false
+  create_table "channel_users", force: :cascade do |t|
+    t.bigint "channel_id", null: false
     t.bigint "user_id", null: false
-    t.integer "user_role_in_chanel", default: 0, null: false
+    t.integer "user_role_in_channel", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["chanel_id"], name: "index_chanel_users_on_chanel_id"
-    t.index ["user_id", "chanel_id"], name: "index_chanel_users_on_user_id_and_chanel_id", unique: true
-    t.index ["user_id"], name: "index_chanel_users_on_user_id"
+    t.index ["channel_id"], name: "index_channel_users_on_channel_id"
+    t.index ["user_id", "channel_id"], name: "index_channel_users_on_user_id_and_channel_id", unique: true
+    t.index ["user_id"], name: "index_channel_users_on_user_id"
   end
 
-  create_table "chanels", force: :cascade do |t|
+  create_table "channels", force: :cascade do |t|
     t.string "name", null: false
     t.text "description"
-    t.integer "chanel_type", default: 0, null: false
+    t.integer "channel_type", default: 0, null: false
     t.integer "invite_type", default: 0, null: false
     t.integer "message_type", default: 0, null: false
-    t.integer "chanel_status", default: 0, null: false
+    t.integer "channel_status", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index "lower((name)::text)", name: "index_chanels_on_lower_name", unique: true
+    t.index "lower((name)::text)", name: "index_channels_on_lower_name", unique: true
   end
 
   create_table "users", force: :cascade do |t|
@@ -50,6 +50,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_27_083840) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "chanel_users", "chanels"
-  add_foreign_key "chanel_users", "users"
+  add_foreign_key "channel_users", "channels"
+  add_foreign_key "channel_users", "users"
 end

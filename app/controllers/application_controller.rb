@@ -5,4 +5,10 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   before_action :authenticate_user!
+
+  include Pagy::Backend
+
+  rescue_from CanCan::AccessDenied do |_exception|
+    redirect_to root_url, alert: t('alert.cancan_access_denied')
+  end
 end

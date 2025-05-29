@@ -6,16 +6,37 @@ uk:
     login: "Увійти"
     logout: "Вийти"
     edit_profile: "Редагувати профіль"
+    channels: "Канали"
+
+  button:
+    submit: "Підтвердити"
+    edit: "Редагувати"
+    show: "Детальніше"
+    delete: "Видалити"
+    delete_confirm: "Точно видалити?"
+    delete_confirm_dependent: "Точно видалити? Буде видалено все, що пов'язано."
+    add:
+      channel: "+ канал"
+    delete_channel: "Видалити канал"
+    delete_channel_confirm: "Точно повністтю видалити цей канал?"
+
+  forms:
+    messages:
+      errors:
+        one: "Одна помилка не дає зберегти цей запис:"
+        few: "%{count} помилки не дають зберегти цей запис:"
+        many: "%{count} помилок не дають зберегти цей запис:"
+        other: "%{count} помилка:"
 
   activerecord:
     attributes:
-      chanel:
+      channel:
         name: "Назва каналу"
         description: "Опис каналу"
-        chanel_type: "Тип каналу"
-        chanel_types:
-          public_chanel: "Публічний"
-          private_chanel: "Приватний"
+        channel_type: "Тип каналу"
+        channel_types:
+          public_channel: "Публічний"
+          private_channel: "Приватний"
         invite_type: "Запрошення"
         invite_types:
           free: "Без запрошення"
@@ -24,13 +45,42 @@ uk:
         message_types:
           with_author: "Вказувати автора"
           anonimus: "Анонімні"
-        chanel_status: "Статус каналу"
-        chanel_statuses:
+        channel_status: "Статус каналу"
+        channel_statuses:
           active: "Активний"
-          baned: "Забанений"
-      chanel_user:
-        user_role_in_chanel: "Роль користувача на каналі"
-        user_role_in_chanels:
-          chanel_user: "Користувач"
-          chanel_admin: "Адміністратор"
-          chanel_moderator: "Модератор"
+          banned: "Забанений"
+      channel_user:
+        user_role_in_channel: "Роль користувача на каналі"
+        user_role_in_channels:
+          channel_user: "Користувач"
+          channel_admin: "Адміністратор"
+          channel_moderator: "Модератор"
+
+  notice:
+    create:
+      channel: "Канал успішно створено"
+    update:
+      channel: "Канал успішно оновлено"
+    destroy:
+      channel: "Канал успішно видалено"
+
+  alert:
+    cancan_access_denied: "Ви не маєте прав для доступу до цієї сторінки"
+
+  channels:
+    index:
+      title: "Канали"
+    new:
+      title: "Створити новий канал"
+    edit:
+      title: "Редагувати канал"
+    form:
+      name: "Назва каналу:"
+      description: "Опис каналу:"
+      channel_type: "Тип каналу:"
+      invite_type: "Запрошення:"
+      message_type: "Тип повідомлень:"
+      channel_status: "Статус каналу:"
+      placeholder:
+        name: "введіть назву каналу"
+        description: "введіть опис каналу (опис можна залишити пустим)"

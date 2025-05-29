@@ -1,0 +1,30 @@
+<div class="col-12">
+    <div id="<%= dom_id channel %>">
+        <div class="card text-bg-light mt-1 mb-1">
+            <div class="card-body">
+                <h6 class="card-title mb-1 pb-1">
+                    <%= channel.name %>                    
+                </h6>
+                <% if channel.description.present? %>
+                    <div>
+                        (<%= channel.description %>)
+                    </div>
+                <% end %>
+                <div class="fw-light">
+                    <table class="table align-middle table-light table-borderless table-sm m-0 p-0">
+                        <tr>
+                            <td class="text-start text-nowrap"><i class="bi bi-people-fill"></i> <%= channel.channel_users.count %> </td>
+                            <td class="text-end"> </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <% if can? :show, channel %>
+                    <div class="">
+                        <%= link_to t('button.show'), channel_path(channel), class: "btn btn-outline-info btn-sm" %>
+                    </div>
+                <% end %>
+            </div>
+        </div>
+    </div>
+</div>

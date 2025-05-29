@@ -52,6 +52,9 @@ gem 'devise-i18n', '1.13.0'
 # Simple authorization solution for Rails
 gem 'cancancan', '3.6.1'
 
+# Agnostic pagination in plain ruby
+gem 'pagy', '9.3.4'
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem 'debug', '1.10.0', platforms: %i[mri windows], require: 'debug/prelude'

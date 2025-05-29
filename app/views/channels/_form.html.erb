@@ -1,0 +1,52 @@
+<%= form_with(model: channel, local: true) do |form| %>
+    <%= render 'shared/form_errors_messages', object: form.object %>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <%= form.label :name, t('.name'), class: "form-label" %>
+                <%= form.text_field :name,  placeholder: t('.placeholder.name'), autofocus: true, class: "form-control" %>
+            </div>
+
+            <div class="col-12">
+                <%= form.label :description, t('.description'), class: "form-label" %>
+                <%= form.text_area :description, placeholder: t('.placeholder.description'), class: "form-control" %>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <%= form.label :channel_type, t('.channel_type'), class: "form-label" %>
+                <%= form.select :channel_type, Channel.channel_types.keys.map{ |key| [Channel.human_enum_name(:channel_type, key), key] }, {:selected => form.object.channel_type}, {:class => "form-select"} %>
+            </div>
+
+            <div class="col-md-4">
+                <%= form.label :invite_type, t('.invite_type'), class: "form-label" %>
+                <%= form.select :invite_type, Channel.invite_types.keys.map{ |key| [Channel.human_enum_name(:invite_type, key), key] }, {:selected => form.object.invite_type}, {:class => "form-select"} %>
+            </div>
+
+            <div class="col-md-4">
+                <%= form.label :message_type, t('.message_type'), class: "form-label" %>
+                <%= form.select :message_type, Channel.message_types.keys.map{ |key| [Channel.human_enum_name(:message_type, key), key] }, {:selected => form.object.message_type}, {:class => "form-select"} %>
+            </div>
+        </div>
+
+        <% if current_user.admin? %>
+            <div class="row">
+                <div class="col-md-4">
+                    <%= form.label :channel_status, t('.channel_status'), class: "form-label" %>
+                    <%= form.select :channel_status, Channel.channel_statuses.keys.map{ |key| [Channel.human_enum_name(:channel_status, key), key] }, {:selected => form.object.channel_status}, {:class => "form-select"} %>
+                </div>
+            </div>
+        <% end %>
+
+        <div class="row mt-2">            
+            <div>
+                <%= form.button nil, class: "btn btn-outline-success" do %>
+                    <%= t('button.submit') %>
+                <% end %>
+            </div>
+        </div>
+    </div>
+
+<% end %>

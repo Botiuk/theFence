@@ -6,6 +6,13 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNavDropdown">
       <ul class="navbar-nav ms-auto">
+        <% if user_signed_in? %>
+          <li class="nav-item">
+            <%= link_to channels_path, class: "dropdown-item" do %>
+              <i class="bi bi-chat-dots-fill"></i> <%= t('navigation.channels') %>
+            <% end %>
+          </li>
+        <% end %>
       </ul>
 
       <ul class="navbar-nav ms-auto mb-lg-0">
