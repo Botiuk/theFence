@@ -17,8 +17,11 @@ uk:
     delete_confirm_dependent: "Точно видалити? Буде видалено все, що пов'язано."
     add:
       channel: "+ канал"
+      channel_user: "Підписатися"
     delete_channel: "Видалити канал"
     delete_channel_confirm: "Точно повністтю видалити цей канал?"
+    leave_channel: "Відписатися"
+    leave_channel_confirm: "Точно відписатися від каналу?"
 
   forms:
     messages:
@@ -59,10 +62,13 @@ uk:
   notice:
     create:
       channel: "Канал успішно створено"
+      channel_user: "Ви підписались на канал"
     update:
       channel: "Канал успішно оновлено"
+      channel_user: "Ви змінили роль підписника на каналі"
     destroy:
       channel: "Канал успішно видалено"
+      channel_user: "Ви відписались з каналу"
 
   alert:
     cancan_access_denied: "Ви не маєте прав для доступу до цієї сторінки"

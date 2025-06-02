@@ -6,6 +6,12 @@
         <% if current_user.admin? || @channel_user.channel_admin? %>
             <%= link_to t('button.edit'), edit_channel_path(@channel), class: "btn btn-outline-warning btn-sm" %>
             <%= button_to t('button.delete_channel'), @channel, method: :delete, data: { turbo_confirm: t('button.delete_channel_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
+        <% else %>
+            <% if current_user.present? %>
+                <%= button_to t('button.leave_channel'), @channel_user, method: :delete, data: { turbo_confirm: t('button.leave_channel_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
+            <% else %>
+                <%= link_to t('button.add.channel_user'), @channel_users_path(channel_id: @channel.id), method: :post, class: "btn btn-outline-info btn-sm" %>
+            <% end %>
         <% end %>
     </div>
 </div>

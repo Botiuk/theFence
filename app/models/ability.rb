@@ -15,6 +15,13 @@ class Ability
     can :show, Channel do |channel|
       ChannelUser.where(channel_id: channel.id).pluck(:user_id).include?(user.id)
     end
+    can %i[create destroy], ChannelUser do |_channel_user|
+      chanel_user.user_id == user.id
+    end
+    can :update, ChannelUser do |channel_user|
+      ChannelUser.where(channel_id: channel_user.chanel_id,
+                        user_role_in_channel: 'channel_admin').pluck(:user_id).include?(user.id)
+    end
 
     return unless user.admin?
 

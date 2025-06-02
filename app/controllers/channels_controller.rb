@@ -45,7 +45,7 @@ class ChannelsController < ApplicationController
 
   def destroy
     @channel.destroy
-    redirect_to channels_url, notice: t('notice.destroy.channel')
+    redirect_to channels_path, notice: t('notice.destroy.channel')
   end
 
   private

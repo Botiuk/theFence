@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   resources :channels
+  resources :channel_users, except: %i[index new show]
   # Defines the root path route ("/")
   root 'main#index'
 end
