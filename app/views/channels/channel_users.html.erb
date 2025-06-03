@@ -1,0 +1,16 @@
+<div class="row mb-2">
+    <div class="col"><h4><%= t('.title') %></h4></div>
+</div>
+
+<div class="table-responsive">
+        <table class="table align-middle table-success table-striped table-bordered border-success-subtle">
+            <tr class="text-center">
+                <th style="width: 40%;"><%= t('.email') %></th>
+                <th style="width: 20%;"><%= t('.role') %></th>
+                <th colspan="3", style="width: 30%;"><%= t('.change_role') %></th>
+            </tr>
+            <% @channel_users.each do |channel_user| %>
+                <%= render 'channel_users/channel_user', channel_user: channel_user %>
+            <% end %>
+        </table>
+</div>

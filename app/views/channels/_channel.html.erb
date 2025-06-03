@@ -23,6 +23,8 @@
                     <div class="">
                         <%= link_to t('button.show'), channel_path(channel), class: "btn btn-outline-info btn-sm" %>
                     </div>
+                <% else %>
+                    <%= button_to t('button.add.channel_user'), channel_users_path, method: :post, params: { channel_user: {channel_id: channel.id} }, class: "btn btn-outline-info btn-sm" %>
                 <% end %>
             </div>
         </div>

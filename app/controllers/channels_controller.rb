@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ChannelsController < ApplicationController
-  before_action :set_channel, only: %i[edit update show destroy]
+  before_action :set_channel, only: %i[edit update show destroy channel_users]
   authorize_resource
 
   def index
@@ -46,6 +46,10 @@ class ChannelsController < ApplicationController
   def destroy
     @channel.destroy
     redirect_to channels_path, notice: t('notice.destroy.channel')
+  end
+
+  def channel_users
+    @channel_users = ChannelUser.includes(:user).where(channel_id: @channel.id)
   end
 
   private

@@ -22,6 +22,12 @@ uk:
     delete_channel_confirm: "Точно повністтю видалити цей канал?"
     leave_channel: "Відписатися"
     leave_channel_confirm: "Точно відписатися від каналу?"
+    channel_users: "Користувачі каналу"
+    change_role:
+      channel_user: "Користувач"
+      channel_admin: "Адміністратор"
+      channel_moderator: "Модератор"
+    change_role_confirm: "Точно змінити роль цього користувача на каналі?"
 
   forms:
     messages:
@@ -90,3 +96,8 @@ uk:
       placeholder:
         name: "введіть назву каналу"
         description: "введіть опис каналу (опис можна залишити пустим)"
+    channel_users:
+      title: "Користувачі каналу"
+      email: "Електронна пошта"
+      role: "Роль"
+      change_role: "Змінити роль"

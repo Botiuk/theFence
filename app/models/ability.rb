@@ -9,17 +9,17 @@ class Ability
     return if user.blank?
 
     can %i[index create], Channel
-    can %i[update destroy], Channel do |channel|
+    can %i[update destroy channel_users], Channel do |channel|
       ChannelUser.where(channel_id: channel.id, user_role_in_channel: 'channel_admin').pluck(:user_id).include?(user.id)
     end
     can :show, Channel do |channel|
       ChannelUser.where(channel_id: channel.id).pluck(:user_id).include?(user.id)
     end
-    can %i[create destroy], ChannelUser do |_channel_user|
-      chanel_user.user_id == user.id
+    can %i[create destroy], ChannelUser do |channel_user|
+      channel_user.user_id == user.id
     end
     can :update, ChannelUser do |channel_user|
-      ChannelUser.where(channel_id: channel_user.chanel_id,
+      ChannelUser.where(channel_id: channel_user.channel_id,
                         user_role_in_channel: 'channel_admin').pluck(:user_id).include?(user.id)
     end
 
