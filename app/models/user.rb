@@ -6,6 +6,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable
 
   has_many :channel_users, dependent: :destroy
+  has_many :messages, dependent: :destroy
 
   enum :role, { user: 0, admin: 1 }, default: :user
 end
