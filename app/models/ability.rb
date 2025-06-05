@@ -22,6 +22,13 @@ class Ability
       ChannelUser.where(channel_id: channel_user.channel_id,
                         user_role_in_channel: 'channel_admin').pluck(:user_id).include?(user.id)
     end
+    can :create, Message do |message|
+      ChannelUser.where(channel_id: message.channel_id).pluck(:user_id).include?(user.id)
+    end
+    can :destroy, Message do |message|
+      ChannelUser.where(channel_id: message.channel_id, user_role_in_channel: %w[channel_admin channel_moderator])
+                 .pluck(:user_id).include?(user.id)
+    end
 
     return unless user.admin?
 

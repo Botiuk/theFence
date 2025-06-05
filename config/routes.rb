@@ -16,6 +16,7 @@ Rails.application.routes.draw do
 
   resources :channels
   resources :channel_users, only: %i[create update destroy]
+  resources :messages, only: %i[create destroy]
   # Defines the root path route ("/")
   root 'main#index'
 end
