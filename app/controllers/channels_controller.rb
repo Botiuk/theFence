@@ -17,6 +17,7 @@ class ChannelsController < ApplicationController
 
   def show
     @channel_user = ChannelUser.where(channel_id: @channel.id, user_id: current_user.id).first
+    @messages = Message.where(channel_id: @channel.id).order(:created_at)
   end
 
   def new

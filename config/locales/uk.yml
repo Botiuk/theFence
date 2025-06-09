@@ -2,6 +2,12 @@ uk:
   appname: "Паркан"
   author: "Svitlana Botiuk"
 
+  time:
+    formats:
+      default: "%a %d.%m.%Y, %H:%M"
+      long: "%H:%M, %e.%m.%Y"
+      short: "%e %b, %H:%M"
+
   navigation:
     login: "Увійти"
     logout: "Вийти"
@@ -10,6 +16,7 @@ uk:
 
   button:
     submit: "Підтвердити"
+    send: "Надіслати"
     edit: "Редагувати"
     show: "Детальніше"
     delete: "Видалити"
@@ -103,3 +110,10 @@ uk:
       email: "Електронна пошта"
       role: "Роль"
       change_role: "Змінити роль"
+    show:
+      placeholder:
+        message_text: "Введіть своє повідомлення"
+
+  messages:
+    message:
+      ago: "тому"
