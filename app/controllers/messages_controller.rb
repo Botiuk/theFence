@@ -7,12 +7,9 @@ class MessagesController < ApplicationController
   def create
     @message = Message.new(message_params)
     @message.user_id = current_user.id
-    if @message.save
-      @channel = Channel.find(@message.channel_id)
-      redirect_to channel_path(@channel), notice: t('notice.create.message')
-    else
-      render :new, status: :unprocessable_entity
-    end
+    @message.save
+    @channel = Channel.find(@message.channel_id)
+    redirect_to channel_path(@channel)
   end
 
   def destroy

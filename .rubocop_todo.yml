@@ -19,3 +19,4 @@ RSpec/ExampleLength:
   Exclude:
     - 'spec/requests/channels_spec.rb'
     - 'spec/requests/channel_users_spec.rb'
+    - 'spec/requests/messages_spec.rb'
