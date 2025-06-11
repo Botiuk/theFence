@@ -19,6 +19,7 @@ uk:
     send: "Надіслати"
     edit: "Редагувати"
     show: "Детальніше"
+    show_channel: "Переглянути"
     delete: "Видалити"
     delete_confirm: "Точно видалити?"
     delete_confirm_dependent: "Точно видалити? Буде видалено все, що пов'язано."

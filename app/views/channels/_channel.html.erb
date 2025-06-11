@@ -2,11 +2,11 @@
     <div id="<%= dom_id channel %>">
         <div class="card text-bg-light mt-1 mb-1">
             <div class="card-body">
-                <h6 class="card-title mb-1 pb-1">
-                    <%= channel.name %>                    
+                <h6 class="card-title fw-bold mb-1 pb-1">
+                    <%= channel.name %>
                 </h6>
                 <% if channel.description.present? %>
-                    <div>
+                    <div class="fs-6 fw-light lh-1">
                         (<%= channel.description %>)
                     </div>
                 <% end %>
@@ -14,18 +14,18 @@
                     <table class="table align-middle table-light table-borderless table-sm m-0 p-0">
                         <tr>
                             <td class="text-start text-nowrap"><i class="bi bi-people-fill"></i> <%= channel.channel_users.count %> </td>
-                            <td class="text-end"> </td>
+                            <td class="text-end">
+                                <% if can? :show, channel %>
+                                    <div class="">
+                                        <%= link_to t('button.show_channel'), channel_path(channel), class: "btn btn-outline-info btn-sm" %>
+                                    </div>
+                                <% else %>
+                                    <%= button_to t('button.add.channel_user'), channel_users_path, method: :post, params: { channel_user: {channel_id: channel.id} }, class: "btn btn-outline-success btn-sm" %>
+                                <% end %>
+                            </td>
                         </tr>
                     </table>
                 </div>
-
-                <% if can? :show, channel %>
-                    <div class="">
-                        <%= link_to t('button.show'), channel_path(channel), class: "btn btn-outline-info btn-sm" %>
-                    </div>
-                <% else %>
-                    <%= button_to t('button.add.channel_user'), channel_users_path, method: :post, params: { channel_user: {channel_id: channel.id} }, class: "btn btn-outline-info btn-sm" %>
-                <% end %>
             </div>
         </div>
     </div>
