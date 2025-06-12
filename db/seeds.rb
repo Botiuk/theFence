@@ -28,31 +28,31 @@ when 'development'
   end
 
   3.times do
-    Channel.create(
+    Chat.create(
       name: Faker::Movie.title
     )
   end
 
-  channel_ids = Channel.ids
+  chat_ids = Chat.ids
   user_ids = User.where(role: 'user').ids
-  channel_ids.each do |channel_id|
+  chat_ids.each do |chat_id|
     user_ids.each do |user_id|
-      ChannelUser.create(
-        channel_id: channel_id,
+      ChatUser.create(
+        chat_id: chat_id,
         user_id: user_id
       )
     end
   end
 
   test_user = User.where(email: 'user@gmail.com').first
-  test_user_channels = ChannelUser.where(user_id: test_user.id)
-  test_user_channels.each do |test_user_channel|
-    test_user_channel.update(user_role_in_channel: 'channel_admin')
+  test_user_chats = ChatUser.where(user_id: test_user.id)
+  test_user_chats.each do |test_user_chat|
+    test_user_chat.update(user_role_in_chat: 'chat_admin')
   end
 
   50.times do
     Message.create(
-      channel_id: channel_ids.sample,
+      chat_id: chat_ids.sample,
       user_id: user_ids.sample,
       message_text: Faker::Movie.quote
     )

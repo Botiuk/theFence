@@ -1,0 +1,67 @@
+# frozen_string_literal: true
+
+class ChatsController < ApplicationController
+  before_action :set_chat, only: %i[edit update show destroy chat_users]
+  authorize_resource
+
+  def index
+    if current_user.admin?
+      @pagy, @chats = pagy(Chat.includes(:chat_users).order(:name), limit: 30)
+    else
+      @pagy, @chats = pagy(Chat.includes(:chat_users).where(chat_type: 'public_chat').order(:name),
+                           limit: 30)
+    end
+  rescue Pagy::OverflowError
+    redirect_to chats_path(page: 1)
+  end
+
+  def show
+    @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).first
+    @messages = Message.where(chat_id: @chat.id).order(:created_at)
+  end
+
+  def new
+    @chat = Chat.new
+  end
+
+  def edit; end
+
+  def create
+    @chat = Chat.new(chat_params)
+    if @chat.save
+      ChatUser.create(chat_id: @chat.id, user_id: current_user.id, user_role_in_chat: 'chat_admin')
+      redirect_to chat_path(@chat), notice: t('notice.create.chat')
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    if @chat.update(chat_params)
+      redirect_to chat_path(@chat), notice: t('notice.update.chat')
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @chat.destroy
+    redirect_to chats_path, notice: t('notice.destroy.chat')
+  end
+
+  def chat_users
+    @chat_users = ChatUser.includes(:user).where(chat_id: @chat.id)
+  end
+
+  private
+
+  def set_chat
+    @chat = Chat.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to root_path
+  end
+
+  def chat_params
+    params.expect(chat: %i[name description chat_type invite_type message_type chat_status])
+  end
+end

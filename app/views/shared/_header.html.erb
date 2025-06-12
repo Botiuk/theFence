@@ -8,8 +8,8 @@
       <ul class="navbar-nav ms-auto">
         <% if user_signed_in? %>
           <li class="nav-item">
-            <%= link_to channels_path, class: "dropdown-item" do %>
-              <i class="bi bi-chat-dots-fill"></i> <%= t('navigation.channels') %>
+            <%= link_to chats_path, class: "dropdown-item" do %>
+              <i class="bi bi-chat-dots-fill"></i> <%= t('navigation.chats') %>
             <% end %>
           </li>
         <% end %>

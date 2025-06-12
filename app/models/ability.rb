@@ -8,30 +8,30 @@ class Ability
 
     return if user.blank?
 
-    can %i[index create], Channel
-    can %i[update destroy channel_users], Channel do |channel|
-      ChannelUser.where(channel_id: channel.id, user_role_in_channel: 'channel_admin').pluck(:user_id).include?(user.id)
+    can %i[index create], Chat
+    can %i[update destroy chat_users], Chat do |chat|
+      ChatUser.where(chat_id: chat.id, user_role_in_chat: 'chat_admin').pluck(:user_id).include?(user.id)
     end
-    can :show, Channel do |channel|
-      ChannelUser.where(channel_id: channel.id).pluck(:user_id).include?(user.id)
+    can :show, Chat do |chat|
+      ChatUser.where(chat_id: chat.id).pluck(:user_id).include?(user.id)
     end
-    can %i[create destroy], ChannelUser do |channel_user|
-      channel_user.user_id == user.id
+    can %i[create destroy], ChatUser do |chat_user|
+      chat_user.user_id == user.id
     end
-    can :update, ChannelUser do |channel_user|
-      ChannelUser.where(channel_id: channel_user.channel_id,
-                        user_role_in_channel: 'channel_admin').pluck(:user_id).include?(user.id)
+    can :update, ChatUser do |chat_user|
+      ChatUser.where(chat_id: chat_user.chat_id,
+                     user_role_in_chat: 'chat_admin').pluck(:user_id).include?(user.id)
     end
     can :create, Message do |message|
-      ChannelUser.where(channel_id: message.channel_id).pluck(:user_id).include?(user.id)
+      ChatUser.where(chat_id: message.chat_id).pluck(:user_id).include?(user.id)
     end
     can :destroy, Message do |message|
-      ChannelUser.where(channel_id: message.channel_id, user_role_in_channel: %w[channel_admin channel_moderator])
-                 .pluck(:user_id).include?(user.id)
+      ChatUser.where(chat_id: message.chat_id, user_role_in_chat: %w[chat_admin chat_moderator])
+              .pluck(:user_id).include?(user.id)
     end
 
     return unless user.admin?
 
-    can :manage, Channel
+    can :manage, Chat
   end
 end

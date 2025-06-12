@@ -1,0 +1,47 @@
+<% content_for(:title, "#{t('appname')}/#{@chat.name}") %>
+
+<div class="row mb-2">
+    <div class="col"><h4><%= @chat.name %></h4></div>
+    <div class="col text-end">
+        <% if current_user.admin? || @chat_user.chat_admin? %>
+            <%= link_to t('button.chat_users'), chat_users_path(id: @chat.id), class: "btn btn-outline-info btn-sm" %>
+            <%= link_to t('button.edit'), edit_chat_path(@chat), class: "btn btn-outline-warning btn-sm" %>
+            <%= button_to t('button.delete_chat'), @chat, method: :delete, data: { turbo_confirm: t('button.delete_chat_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
+        <% else %>
+            <%= button_to t('button.leave_chat'), @chat_user, method: :delete, data: { turbo_confirm: t('button.leave_chat_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
+        <% end %>
+    </div>
+</div>
+
+<div>
+    <%= @chat.description %>
+</div>
+
+<i class="bi bi-people-fill"></i> <%= @chat.chat_users.count %>
+
+<% unless @messages.empty? %>
+    <div class="row" id="messages">
+        <%= turbo_stream_from @chat, "messages" %>
+        <% @messages.each do |message| %>
+            <%= render 'messages/message', message: message %>
+        <% end %>
+    </div>
+<% end %>
+
+<%= form_with(model: Message.new) do |form| %>
+    <div class="container-fluid">
+        <%= form.hidden_field :chat_id, value: @chat.id %>
+        <div class="row">
+            <div class="col-12">
+                <%= form.text_area :message_text, placeholder: t('.placeholder.message_text'), class: "form-control" %>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div>
+                <%= form.button nil, class: "btn btn-outline-info" do %>
+                    <%= t('button.send') %>
+                <% end %>
+            </div>
+        </div>
+    </div>
+<% end %>

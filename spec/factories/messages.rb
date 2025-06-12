@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :message do
-    channel { FactoryBot.create(:channel) }
+    chat { FactoryBot.create(:chat) }
     user { FactoryBot.create(:user) }
     message_text { Faker::Movie.quote }
   end

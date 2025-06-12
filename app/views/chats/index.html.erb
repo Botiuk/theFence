@@ -1,14 +1,14 @@
 <div class="row mb-2">
     <div class="col"><h4><%= t('.title') %></h4></div>
     <div class="col text-end">
-        <%= link_to t('button.add.channel'), new_channel_path, :method => :post, class: "btn btn-outline-secondary" %>
+        <%= link_to t('button.add.chat'), new_chat_path, :method => :post, class: "btn btn-outline-secondary" %>
     </div>
 </div>
 
-<% if @channels.present? %>
+<% if @chats.present? %>
     <div class="row">
-        <% @channels.each do |channel| %>
-            <%= render channel %>
+        <% @chats.each do |chat| %>
+            <%= render chat %>
         <% end %>
     </div>
 

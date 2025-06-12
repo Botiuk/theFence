@@ -14,8 +14,8 @@ RSpec.describe Message do
       expect(message).not_to be_valid
     end
 
-    it 'is not valid without a channel_id' do
-      message = build(:message, channel_id: nil)
+    it 'is not valid without a chat_id' do
+      message = build(:message, chat_id: nil)
       expect(message).not_to be_valid
     end
 

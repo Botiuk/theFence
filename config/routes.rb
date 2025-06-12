@@ -12,10 +12,10 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  get '/channel_users', to: 'channels#channel_users'
+  get '/chat_users', to: 'chats#chat_users'
 
-  resources :channels
-  resources :channel_users, only: %i[create update destroy]
+  resources :chats
+  resources :chat_users, only: %i[create update destroy]
   resources :messages, only: %i[create destroy]
   # Defines the root path route ("/")
   root 'main#index'

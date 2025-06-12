@@ -9,8 +9,8 @@
                 <th style="width: 20%;"><%= t('.role') %></th>
                 <th colspan="3", style="width: 30%;"><%= t('.change_role') %></th>
             </tr>
-            <% @channel_users.each do |channel_user| %>
-                <%= render 'channel_users/channel_user', channel_user: channel_user %>
+            <% @chat_users.each do |chat_user| %>
+                <%= render 'chat_users/chat_user', chat_user: chat_user %>
             <% end %>
         </table>
 </div>

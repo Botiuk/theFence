@@ -13,10 +13,10 @@ Metrics/MethodLength:
 
 RSpec/RepeatedExample:
   Exclude:
-    - 'spec/requests/channels_spec.rb'
+    - 'spec/requests/chats_spec.rb'
 
 RSpec/ExampleLength:
   Exclude:
-    - 'spec/requests/channels_spec.rb'
-    - 'spec/requests/channel_users_spec.rb'
+    - 'spec/requests/chats_spec.rb'
+    - 'spec/requests/chat_users_spec.rb'
     - 'spec/requests/messages_spec.rb'

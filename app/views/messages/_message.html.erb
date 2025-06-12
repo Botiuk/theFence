@@ -13,11 +13,11 @@
                 <%= message.message_text %>
             </div>
 
-            <% if can? :destroy, message %>
+            <%# if can? :destroy, message %>
                 <%= button_to message, method: :delete, form: {style: 'display:inline-block;'} do %>
                     <i class="bi bi-trash"></i>
                 <% end %>
-            <% end %>
+            <%# end %>
         </div>
     </div>
 </div>

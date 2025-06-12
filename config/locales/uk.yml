@@ -12,30 +12,30 @@ uk:
     login: "Увійти"
     logout: "Вийти"
     edit_profile: "Редагувати профіль"
-    channels: "Канали"
+    chats: "Чати"
 
   button:
     submit: "Підтвердити"
     send: "Надіслати"
     edit: "Редагувати"
     show: "Детальніше"
-    show_channel: "Переглянути"
+    show_chat: "Переглянути"
     delete: "Видалити"
     delete_confirm: "Точно видалити?"
     delete_confirm_dependent: "Точно видалити? Буде видалено все, що пов'язано."
     add:
-      channel: "+ канал"
-      channel_user: "Підписатися"
-    delete_channel: "Видалити канал"
-    delete_channel_confirm: "Точно повністтю видалити цей канал?"
-    leave_channel: "Відписатися"
-    leave_channel_confirm: "Точно відписатися від каналу?"
-    channel_users: "Користувачі каналу"
+      chat: "+ чат"
+      chat_user: "Підписатися"
+    delete_chat: "Видалити чат"
+    delete_chat_confirm: "Точно повністтю видалити цей чат?"
+    leave_chat: "Відписатися"
+    leave_chat_confirm: "Точно відписатися від чату?"
+    chat_users: "Користувачі чату"
     change_role:
-      channel_user: "Користувач"
-      channel_admin: "Адміністратор"
-      channel_moderator: "Модератор"
-    change_role_confirm: "Точно змінити роль цього користувача на каналі?"
+      chat_user: "Користувач"
+      chat_admin: "Адміністратор"
+      chat_moderator: "Модератор"
+    change_role_confirm: "Точно змінити роль цього користувача на чаті?"
 
   forms:
     messages:
@@ -47,13 +47,13 @@ uk:
 
   activerecord:
     attributes:
-      channel:
-        name: "Назва каналу"
-        description: "Опис каналу"
-        channel_type: "Тип каналу"
-        channel_types:
-          public_channel: "Публічний"
-          private_channel: "Приватний"
+      chat:
+        name: "Назва чату"
+        description: "Опис чату"
+        chat_type: "Тип чату"
+        chat_types:
+          public_chat: "Публічний"
+          private_chat: "Приватний"
         invite_type: "Запрошення"
         invite_types:
           free: "Без запрошення"
@@ -62,52 +62,52 @@ uk:
         message_types:
           with_author: "Вказувати автора"
           anonimus: "Анонімні"
-        channel_status: "Статус каналу"
-        channel_statuses:
+        chat_status: "Статус чату"
+        chat_statuses:
           active: "Активний"
           banned: "Забанений"
-      channel_user:
-        user_role_in_channel: "Роль користувача на каналі"
-        user_role_in_channels:
-          channel_user: "Користувач"
-          channel_admin: "Адміністратор"
-          channel_moderator: "Модератор"
+      chat_user:
+        user_role_in_chat: "Роль користувача на чаті"
+        user_role_in_chats:
+          chat_user: "Користувач"
+          chat_admin: "Адміністратор"
+          chat_moderator: "Модератор"
 
   notice:
     create:
-      channel: "Канал успішно створено"
-      channel_user: "Ви підписались на канал"
+      chat: "Чат успішно створено"
+      chat_user: "Ви підписались на чат"
       message: "Ви створили повідомлення"
     update:
-      channel: "Канал успішно оновлено"
-      channel_user: "Ви змінили роль підписника на каналі"
+      chat: "Чат успішно оновлено"
+      chat_user: "Ви змінили роль підписника на чаті"
     destroy:
-      channel: "Канал успішно видалено"
-      channel_user: "Ви відписались з каналу"
+      chat: "Чат успішно видалено"
+      chat_user: "Ви відписались з чату"
       message: "Ви видалили повідомлення"
 
   alert:
     cancan_access_denied: "Ви не маєте прав для доступу до цієї сторінки"
 
-  channels:
+  chats:
     index:
-      title: "Канали"
+      title: "Чати"
     new:
-      title: "Створити новий канал"
+      title: "Створити новий чат"
     edit:
-      title: "Редагувати канал"
+      title: "Редагувати чат"
     form:
-      name: "Назва каналу:"
-      description: "Опис каналу:"
-      channel_type: "Тип каналу:"
+      name: "Назва чату:"
+      description: "Опис чату:"
+      chat_type: "Тип чату:"
       invite_type: "Запрошення:"
       message_type: "Тип повідомлень:"
-      channel_status: "Статус каналу:"
+      chat_status: "Статус чату:"
       placeholder:
-        name: "введіть назву каналу"
-        description: "введіть опис каналу (опис можна залишити пустим)"
-    channel_users:
-      title: "Користувачі каналу"
+        name: "введіть назву чату"
+        description: "введіть опис чату (опис можна залишити пустим)"
+    chat_users:
+      title: "Користувачі чату"
       email: "Електронна пошта"
       role: "Роль"
       change_role: "Змінити роль"

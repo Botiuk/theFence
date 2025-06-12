@@ -8,14 +8,14 @@ class MessagesController < ApplicationController
     @message = Message.new(message_params)
     @message.user_id = current_user.id
     @message.save
-    @channel = Channel.find(@message.channel_id)
-    redirect_to channel_path(@channel)
+    @chat = Chat.find(@message.chat_id)
+    redirect_to chat_path(@chat)
   end
 
   def destroy
-    channel = Channel.find(@message.channel_id)
+    chat = Chat.find(@message.chat_id)
     @message.destroy
-    redirect_to channel_path(channel), notice: t('notice.destroy.message')
+    redirect_to chat_path(chat), notice: t('notice.destroy.message')
   end
 
   private
@@ -27,6 +27,6 @@ class MessagesController < ApplicationController
   end
 
   def message_params
-    params.expect(message: %i[channel_id user_id message_text])
+    params.expect(message: %i[chat_id user_id message_text])
   end
 end
