@@ -75,7 +75,7 @@ group :development do
   gem 'brakeman', '7.0.2', require: false
 
   # RuboCop is a Ruby code style checking and code formatting tool.
-  gem 'rubocop', '1.76.1', require: false
+  gem 'rubocop', '1.76.2', require: false
   # Automatic Rails code style checking tool.
   gem 'rubocop-rails', '2.32.0', require: false
   # A collection of RuboCop cops to check for performance optimizations in Ruby code.
