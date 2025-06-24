@@ -26,7 +26,7 @@ gem 'bcrypt', '3.1.20'
 gem 'tzinfo-data', '1.2024.2', platforms: %i[windows jruby]
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
-gem 'solid_cable', '3.0.8'
+gem 'solid_cable', '3.0.11'
 gem 'solid_cache', '1.0.7'
 gem 'solid_queue', '1.1.5'
 
@@ -34,10 +34,10 @@ gem 'solid_queue', '1.1.5'
 gem 'bootsnap', '1.18.6', require: false
 
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
-gem 'kamal', '2.6.1', require: false
+gem 'kamal', '2.7.0', require: false
 
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
-gem 'thruster', '0.1.13', require: false
+gem 'thruster', '0.1.14', require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
@@ -48,7 +48,7 @@ gem 'rails-i18n', '8.0.1'
 # Flexible authentication solution for Rails with Warden
 gem 'devise', '4.9.4'
 # Translations for the devise gem
-gem 'devise-i18n', '1.13.0'
+gem 'devise-i18n', '1.14.0'
 # Simple authorization solution for Rails
 gem 'cancancan', '3.6.1'
 
@@ -57,12 +57,12 @@ gem 'pagy', '9.3.4'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
-  gem 'debug', '1.10.0', platforms: %i[mri windows], require: 'debug/prelude'
+  gem 'debug', '1.11.0', platforms: %i[mri windows], require: 'debug/prelude'
 
   # Testing framework
-  gem 'rspec-rails', '8.0.0'
+  gem 'rspec-rails', '8.0.1'
   # Fixtures replacement with a straightforward definition syntax
-  gem 'factory_bot_rails', '6.4.4'
+  gem 'factory_bot_rails', '6.5.0'
   # Library for generating fake data
   gem 'faker', '3.5.1'
 end
@@ -75,7 +75,7 @@ group :development do
   gem 'brakeman', '7.0.2', require: false
 
   # RuboCop is a Ruby code style checking and code formatting tool.
-  gem 'rubocop', '1.76.1', require: false
+  gem 'rubocop', '1.77.0', require: false
   # Automatic Rails code style checking tool.
   gem 'rubocop-rails', '2.32.0', require: false
   # A collection of RuboCop cops to check for performance optimizations in Ruby code.

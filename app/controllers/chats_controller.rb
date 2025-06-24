@@ -11,13 +11,11 @@ class ChatsController < ApplicationController
       @pagy, @chats = pagy(Chat.includes(:chat_users).where(chat_type: 'public_chat').order(:name),
                            limit: 30)
     end
-  rescue Pagy::OverflowError
-    redirect_to chats_path(page: 1)
   end
 
   def show
     @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).first
-    @messages = Message.where(chat_id: @chat.id).order(:created_at)
+    @pagy, @messages = pagy(Message.where(chat_id: @chat.id).order(:created_at), limit: 10)
   end
 
   def new

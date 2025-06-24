@@ -26,6 +26,8 @@
             <%= render 'messages/message', message: message %>
         <% end %>
     </div>
+
+    <%= render 'shared/pagy' %>
 <% end %>
 
 <%= form_with(model: Message.new) do |form| %>

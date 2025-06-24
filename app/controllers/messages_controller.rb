@@ -9,7 +9,7 @@ class MessagesController < ApplicationController
     @message.user_id = current_user.id
     @message.save
     @chat = Chat.find(@message.chat_id)
-    redirect_to chat_path(@chat)
+    redirect_back(fallback_location: chat_path(@chat))
   end
 
   def destroy
