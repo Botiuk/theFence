@@ -1,0 +1,27 @@
+<% content_for(:title, "#{t('appname')}/#{@message.chat.name}/#{@message.message_text.truncate(20)}") %>
+
+<div class="row mb-2">
+    <div class="col"><h4><%= link_to @message.chat.name, chat_path(@message.chat), class: "text-reset" %></h4></div>
+</div>
+
+<div class="card text-bg-light mt-1 mb-1">
+<div class="card-body">
+    <div class="fw-light">
+        <table class="table align-middle table-light table-borderless table-sm m-0 p-0">
+            <tr>
+                <td class="text-start text-nowrap"><%= @message.user.email.split('@')[0] if @message.chat.message_type == 'with_author' %></td>
+                <td class="text-end"><%= I18n.l(@message.created_at, format: :short) %> (<%= time_ago_in_words(@message.created_at) %> <%= t('.ago') %>)</td>
+            </tr>
+        </table>
+    </div>
+    <div class="card-title mb-1 pb-1">
+        <%= @message.message_text %>
+    </div>
+
+    <% if can? :destroy, @message %>
+        <%= button_to @message, method: :delete, form: {style: 'display:inline-block;'} do %>
+            <i class="bi bi-trash"></i>
+        <% end %>
+    <% end %>
+</div>
+</div>

@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
 class MessagesController < ApplicationController
-  before_action :set_message, only: :destroy
+  before_action :set_message, only: %i[show destroy]
   authorize_resource
+
+  def show; end
 
   def create
     @message = Message.new(message_params)
@@ -13,9 +15,9 @@ class MessagesController < ApplicationController
   end
 
   def destroy
-    chat = Chat.find(@message.chat_id)
+    @chat = Chat.find(@message.chat_id)
     @message.destroy
-    redirect_to chat_path(chat), notice: t('notice.destroy.message')
+    redirect_to chat_path(@chat), notice: t('notice.destroy.message')
   end
 
   private

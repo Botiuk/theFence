@@ -22,7 +22,7 @@ class Ability
       ChatUser.where(chat_id: chat_user.chat_id,
                      user_role_in_chat: 'chat_admin').pluck(:user_id).include?(user.id)
     end
-    can :create, Message do |message|
+    can %i[create show], Message do |message|
       ChatUser.where(chat_id: message.chat_id).pluck(:user_id).include?(user.id)
     end
     can :destroy, Message do |message|

@@ -1,0 +1,25 @@
+<div class="card text-bg-light mt-1 mb-1">
+    <div class="card-body">
+        <h6 class="card-title fw-bold mb-1 pb-1">
+            <%= chat.name %>
+        </h6>
+        <%= Chat.human_enum_name(:invite_type, chat.invite_type) %>/<%= Chat.human_enum_name(:message_type, chat.message_type) %>
+        <% if chat.description.present? %>
+            <div class="fs-6 fw-light lh-1">
+                (<%= chat.description %>)
+            </div>
+        <% end %>
+        <div class="fw-light">
+            <table class="table align-middle table-light table-borderless table-sm m-0 p-0">
+                <tr>
+                    <td class="text-start text-nowrap"><i class="bi bi-people-fill"></i> <%= chat.chat_users.count %> </td>
+                    <td class="text-end">
+                        <% if cannot? :show, chat %>
+                            <%= button_to t('button.add.chat_user'), chat_users_path, method: :post, params: { chat_user: {chat_id: chat.id} }, class: "btn btn-outline-success btn-sm" %>
+                        <% end %>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

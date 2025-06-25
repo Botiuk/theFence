@@ -1,5 +1,7 @@
+<% content_for(:title, "#{t('appname')}/#{@chat.name}/#{t('.title')}") %>
+
 <div class="row mb-2">
-    <div class="col"><h4><%= t('.title') %></h4></div>
+    <div class="col"><h4><%= t('.title') %> "<%= link_to @chat.name, @chat, class: "text-reset" %>"</h4></div>
 </div>
 
 <div class="table-responsive">

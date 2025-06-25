@@ -4,7 +4,6 @@
     <div class="col"><h4><%= @chat.name %></h4></div>
     <div class="col text-end">
         <% if current_user.admin? || @chat_user.chat_admin? %>
-            <%= link_to t('button.chat_users'), chat_users_path(id: @chat.id), class: "btn btn-outline-info btn-sm" %>
             <%= link_to t('button.edit'), edit_chat_path(@chat), class: "btn btn-outline-warning btn-sm" %>
             <%= button_to t('button.delete_chat'), @chat, method: :delete, data: { turbo_confirm: t('button.delete_chat_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
         <% else %>
@@ -14,10 +13,17 @@
 </div>
 
 <div>
+    <%= Chat.human_enum_name(:invite_type, @chat.invite_type) %>/<%= Chat.human_enum_name(:message_type, @chat.message_type) %><br>
     <%= @chat.description %>
 </div>
 
-<i class="bi bi-people-fill"></i> <%= @chat.chat_users.count %>
+<% if current_user.admin? || @chat_user.chat_admin? %>
+    <%= link_to chat_users_path(id: @chat.id), class: "text-decoration-none" do %>
+        <i class="bi bi-people-fill"></i> <%= @chat.chat_users.count %>
+    <% end %>
+<% else %>
+    <i class="bi bi-people-fill"></i> <%= @chat.chat_users.count %>
+<% end %>
 
 <% unless @messages.empty? %>
     <div class="row" id="messages">

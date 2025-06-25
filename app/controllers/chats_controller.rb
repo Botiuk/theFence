@@ -15,7 +15,7 @@ class ChatsController < ApplicationController
 
   def show
     @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).first
-    @pagy, @messages = pagy(Message.where(chat_id: @chat.id).order(:created_at), limit: 10)
+    @pagy, @messages = pagy(Message.includes(:chat).where(chat_id: @chat.id).order(:created_at), limit: 10)
   end
 
   def new
@@ -48,7 +48,7 @@ class ChatsController < ApplicationController
   end
 
   def chat_users
-    @chat_users = ChatUser.includes(:user).where(chat_id: @chat.id)
+    @chat_users = ChatUser.includes(:user).where(chat_id: @chat.id).order('user_role_in_chat desc', 'users.email')
   end
 
   private

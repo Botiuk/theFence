@@ -60,8 +60,8 @@ uk:
           with_invite: "З запрошенням"
         message_type: "Тип повідомлень"
         message_types:
-          with_author: "Вказувати автора"
-          anonimus: "Анонімні"
+          with_author: "Публічні повідомлення"
+          anonimus: "Анонімні повідомлення"
         chat_status: "Статус чату"
         chat_statuses:
           active: "Активний"

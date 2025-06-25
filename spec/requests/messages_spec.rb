@@ -10,6 +10,15 @@ RSpec.describe 'Messages' do
       login_as(test_user, scope: :user)
     end
 
+    it 'can GET show' do
+      chat = create(:chat)
+      create(:chat_user, chat_id: chat.id, user_id: test_user.id,
+                         user_role_in_chat: 'chat_user')
+      message = create(:message, chat_id: chat.id)
+      get message_path(message)
+      expect(response).to be_successful
+    end
+
     it 'can POST create' do
       chat = create(:chat)
       create(:chat_user, chat_id: chat.id, user_id: test_user.id,
@@ -35,6 +44,15 @@ RSpec.describe 'Messages' do
 
     before do
       login_as(test_user, scope: :user)
+    end
+
+    it 'can GET show' do
+      chat = create(:chat)
+      create(:chat_user, chat_id: chat.id, user_id: test_user.id,
+                         user_role_in_chat: %w[chat_admin chat_moderator].sample)
+      message = create(:message, chat_id: chat.id)
+      get message_path(message)
+      expect(response).to be_successful
     end
 
     it 'can POST create' do
