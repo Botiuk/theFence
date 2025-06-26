@@ -6,7 +6,7 @@
         <%= Chat.human_enum_name(:invite_type, chat.invite_type) %>/<%= Chat.human_enum_name(:message_type, chat.message_type) %>
         <% if chat.description.present? %>
             <div class="fs-6 fw-light lh-1">
-                (<%= chat.description %>)
+                (<%= chat.description.truncate(100) %>)
             </div>
         <% end %>
         <div class="fw-light">

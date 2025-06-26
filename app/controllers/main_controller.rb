@@ -4,5 +4,16 @@ class MainController < ApplicationController
   skip_before_action :authenticate_user!, only: :index
   authorize_resource class: false
 
-  def index; end
+  def index
+    return unless user_signed_in?
+
+    @admin_chats = Chat.includes(:chat_users)
+                       .where(chat_users: { user_id: current_user.id, user_role_in_chat: 'chat_admin' }).order(:name)
+    @moderator_chats = Chat.includes(:chat_users)
+                           .where(chat_users: { user_id: current_user.id, user_role_in_chat: 'chat_moderator' })
+                           .order(:name)
+    @user_chats = Chat.includes(:chat_users)
+                      .where(chat_users: { user_id: current_user.id, user_role_in_chat: 'chat_user' },
+                             chat_status: 'active').order(:name)
+  end
 end

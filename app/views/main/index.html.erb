@@ -1,1 +1,34 @@
-<h1>the Fence</h1>
+<% if user_signed_in? %>
+    <% if @admin_chats.present? %>
+        <h5 class="text-start"><%= t('.admin_chats') %></h5>
+        <div class="row">
+            <% @admin_chats.each do |chat| %>
+                <%= render chat %>
+            <% end %>
+        </div>
+    <% end %>
+
+    <% if @moderator_chats.present? %>
+        <h5 class="text-start"><%= t('.moderator_chats') %></h5>
+        <div class="row">
+            <% @moderator_chats.each do |chat| %>
+                <%= render chat %>
+            <% end %>
+        </div>
+    <% end %>
+
+    <% if @user_chats.present? %>
+        <h5 class="text-start"><%= t('.user_chats') %></h5>
+        <div class="row">
+            <% @user_chats.each do |chat| %>
+                <%= render chat %>
+            <% end %>
+        </div>
+    <% end %>
+<% else %>
+    <h4 class="text-center"><%= t('.welcome_html') %></h4>
+    <div class="text-center">
+        <%= t('.login_welcom_html', signup_link: link_to(t('.signup_link'), new_user_registration_path), 
+        login_link: link_to(t('.login_link'), new_user_session_path)) %>
+    </div>
+<% end %>

@@ -1,6 +1,16 @@
-<%= "\u00A9"%>
-<% if Date.today.year == 2025 %>
-    2025
-<% else %>
-    2025-<%= Date.today.year %>
-<% end %>
+<div class="container text-center mt-2">
+    <div class="font-monospace fst-italic text-body-secondary", style="font-size: 14px;">
+        <%= t('slogan') %>
+    </div>
+    <div>
+        <%= "\u00A9"%> 
+        <% if Date.today.year == 2025 %>
+            2025
+        <% else %>
+            2025-<%= Date.today.year %>
+        <% end %> 
+        <%= link_to "https://github.com/Botiuk", class: "text-reset" do %>
+            <%= t('author') %>
+        <% end %>
+    </div>
+</div>

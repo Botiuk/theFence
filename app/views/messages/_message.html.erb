@@ -3,7 +3,7 @@
         <%= link_to message, class: "text-decoration-none text-reset" do %>
             <div class="card-body">
                 <div class="fw-light">
-                    <table class="table align-middle table-light table-borderless table-sm m-0 p-0">
+                    <table class="table align-middle table-light table-borderless table-sm m-0 p-0", style="font-size: 12px;">
                         <tr>
                             <td class="text-start text-nowrap"><%= message.user.email.split('@')[0] if message.chat.message_type == 'with_author' %></td>
                             <td class="text-end"><%= I18n.l(message.created_at, format: :short) %> (<%= time_ago_in_words(message.created_at) %> <%= t('.ago') %>)</td>

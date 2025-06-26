@@ -1,6 +1,7 @@
 uk:
   appname: "Паркан"
   author: "Svitlana Botiuk"
+  slogan: "Чи мало що може бути написано на паркані!?"
 
   time:
     formats:
@@ -89,6 +90,16 @@ uk:
   alert:
     cancan_access_denied: "Ви не маєте прав для доступу до цієї сторінки"
 
+  main:
+    index:
+      welcome_html: "Вітаємо на платформі он-лайн чатів &quot;Паркан&quot;!"
+      login_welcom_html: "Щоб отримати доступ до чатів, будь ласка %{signup_link} або %{login_link} у існуючий профіль."
+      signup_link: "зареєструйтесь"
+      login_link: "ввійдіть"
+      admin_chats: "Адміністратор чатів:"
+      moderator_chats: "Модератор чатів:"
+      user_chats: "Підписник чатів:"
+
   chats:
     index:
       title: "Чати"
@@ -117,4 +128,6 @@ uk:
 
   messages:
     message:
+      ago: "тому"
+    show:
       ago: "тому"
