@@ -24,5 +24,10 @@ RSpec.describe Chat do
       chat = build(:chat, description: nil)
       expect(chat).to be_valid
     end
+
+    it 'is not valid when private_chat with piblic invite' do
+      chat = build(:chat, chat_type: 'private_chat', invite_type: 'free')
+      expect(chat).not_to be_valid
+    end
   end
 end

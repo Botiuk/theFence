@@ -27,7 +27,7 @@
 
             <div class="col-md-4">
                 <%= form.label :message_type, t('.message_type'), class: "form-label" %>
-                <%= form.select :message_type, Chat.message_types.keys.map{ |key| [Chat.human_enum_name(:message_type, key), key] }, {:selected => form.object.message_type}, {:class => "form-select"} %>
+                <%= form.select :message_type, Chat.message_types.keys.map{ |key| [Chat.human_enum_name(:message_type, key), key] }, {:selected => form.object.message_type}, {:class => "form-select", :disabled => (form.object.message_type == "anonimus")} %>
             </div>
         </div>
 

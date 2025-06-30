@@ -37,6 +37,10 @@ uk:
       chat_admin: "Адміністратор"
       chat_moderator: "Модератор"
     change_role_confirm: "Точно змінити роль цього користувача на чаті?"
+    chat_status:
+      active: "Розбанити"
+      banned: "Забанити"
+    change_chat_status_confirm: "Точно змінити статус каналу?"
 
   forms:
     messages:
@@ -74,6 +78,10 @@ uk:
           chat_admin: "Адміністратор"
           chat_moderator: "Модератор"
 
+  validation:
+    chat:
+      private_invite: "Приватний чат має бути з запрошенням для нових учасників"
+
   notice:
     create:
       chat: "Чат успішно створено"
@@ -103,6 +111,8 @@ uk:
   chats:
     index:
       title: "Чати"
+    chat_description:
+      banned: "Чат забанено за порушення правил"
     new:
       title: "Створити новий чат"
     edit:
@@ -125,6 +135,7 @@ uk:
     show:
       placeholder:
         message_text: "Введіть своє повідомлення"
+      banned: "Чат забанено адміністрацією за порушення правил"
 
   messages:
     message:
