@@ -3,9 +3,19 @@
 <div class="row mb-2">
     <div class="col"><h4><%= @chat.name %></h4></div>
     <div class="col text-end">
-        <% if current_user.admin? || @chat_user.chat_admin? %>
-            <%= link_to t('button.edit'), edit_chat_path(@chat), class: "btn btn-outline-warning btn-sm" %>
-            <%= button_to t('button.delete_chat'), @chat, method: :delete, data: { turbo_confirm: t('button.delete_chat_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
+        <% if @chat_user.present? && @chat_user.chat_admin? %>            
+            <% if @chat.chat_status == 'active' %>
+                <%= link_to t('button.edit'), edit_chat_path(@chat), class: "btn btn-outline-warning btn-sm" %>
+                <%= button_to t('button.delete_chat'), @chat, method: :delete, data: { turbo_confirm: t('button.delete_chat_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
+            <% else %>
+                <%= t('.banned') %>
+            <% end %>
+        <% elsif current_user.admin? %>
+            <% if @chat.chat_status == 'active' %>
+                <%= button_to t('button.chat_status.banned'), @chat, method: :patch, params: { chat: {chat_status: "banned"} }, data: { turbo_confirm: t('button.change_chat_status_confirm') }, class: "btn btn-danger btn-sm" %>
+            <% else %>
+                <%= button_to t('button.chat_status.active'), @chat, method: :patch, params: { chat: {chat_status: "active"} }, data: { turbo_confirm: t('button.change_chat_status_confirm') }, class: "btn btn-success btn-sm" %>
+            <% end %>
         <% else %>
             <%= button_to t('button.leave_chat'), @chat_user, method: :delete, data: { turbo_confirm: t('button.leave_chat_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
         <% end %>

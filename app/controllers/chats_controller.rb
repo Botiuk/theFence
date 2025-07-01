@@ -8,8 +8,8 @@ class ChatsController < ApplicationController
     if current_user.admin?
       @pagy, @chats = pagy(Chat.includes(:chat_users).order(:name), limit: 30)
     else
-      @pagy, @chats = pagy(Chat.includes(:chat_users).where(chat_type: 'public_chat').order(:name),
-                           limit: 30)
+      @pagy, @chats = pagy(Chat.includes(:chat_users).where(chat_type: 'public_chat', chat_status: 'active')
+                               .order(:name), limit: 30)
     end
   end
 
@@ -48,7 +48,8 @@ class ChatsController < ApplicationController
   end
 
   def chat_users
-    @chat_users = ChatUser.includes(:user).where(chat_id: @chat.id).order('user_role_in_chat desc', 'users.email')
+    @chat_users = ChatUser.includes(:user, :chat).where(chat_id: @chat.id)
+                          .order('user_role_in_chat desc', 'users.email')
   end
 
   private

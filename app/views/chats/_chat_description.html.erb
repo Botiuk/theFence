@@ -14,8 +14,11 @@
                 <tr>
                     <td class="text-start text-nowrap"><i class="bi bi-people-fill"></i> <%= chat.chat_users.count %> </td>
                     <td class="text-end">
-                        <% if cannot? :show, chat %>
+                        <% if (cannot? :show, chat ) && chat.chat_status == "active" %>
                             <%= button_to t('button.add.chat_user'), chat_users_path, method: :post, params: { chat_user: {chat_id: chat.id} }, class: "btn btn-outline-success btn-sm" %>
+                        <% end %>
+                        <% if chat.chat_status == "banned" %>
+                            <%= t('.banned') %>
                         <% end %>
                     </td>
                 </tr>
