@@ -64,7 +64,7 @@ group :development, :test do
   # Fixtures replacement with a straightforward definition syntax
   gem 'factory_bot_rails', '6.5.0'
   # Library for generating fake data
-  gem 'faker', '3.5.1'
+  gem 'faker', '3.5.2'
 end
 
 group :development do

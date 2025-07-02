@@ -3,6 +3,7 @@
 class Chat < ApplicationRecord
   has_many :chat_users, dependent: :destroy
   has_many :messages, dependent: :destroy
+  has_one :chat_invite, dependent: :destroy
 
   enum :chat_type, { public_chat: 0, private_chat: 1 }, default: :public_chat
   enum :invite_type, { free: 0, with_invite: 1 }, default: :free
