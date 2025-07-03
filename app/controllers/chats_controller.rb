@@ -2,6 +2,7 @@
 
 class ChatsController < ApplicationController
   before_action :set_chat, only: %i[edit update show destroy chat_users]
+  after_action :cheking_chat_invite, only: %i[create update]
   authorize_resource
 
   def index
@@ -16,6 +17,7 @@ class ChatsController < ApplicationController
   def show
     @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).first
     @pagy, @messages = pagy(Message.includes(:chat).where(chat_id: @chat.id).order(:created_at), limit: 10)
+    @chat_invite = ChatInvite.where(chat_id: @chat.id).first if @chat.invite_type == 'with_invite'
   end
 
   def new
@@ -53,6 +55,17 @@ class ChatsController < ApplicationController
   end
 
   private
+
+  def cheking_chat_invite
+    chat_invite = ChatInvite.where(chat_id: @chat.id).first
+    if @chat.invite_type == 'with_invite'
+      return if chat_invite.present?
+
+      ChatInvite.create(chat_id: @chat.id, invite_key: "#{@chat.id}#{SecureRandom.base64(10)}")
+    elsif chat_invite.present?
+      chat_invite.destroy
+    end
+  end
 
   def set_chat
     @chat = Chat.find(params[:id])

@@ -4,11 +4,26 @@ class ChatUsersController < ApplicationController
   before_action :set_chat_user, only: %i[update destroy]
   authorize_resource
 
+  def new
+    @chat = Chat.find(params[:chat_id])
+    user_in_chat = ChatUser.where(user_id: current_user.id, chat_id: params[:chat_id]).first
+    if user_in_chat.present?
+      redirect_to @chat, notice: t('notice.chat_user_exist')
+    else
+      @chat_user = ChatUser.new
+    end
+  end
+
   def create
+    @chat = Chat.find(params[:chat_id])
+    chat_invite = ChatInvite.where(invite_key: params[:invite_key]).first if params[:invite_key].present?
+    return if @chat.invite_type == 'with_invite' && params[:invite_key].blank?
+
+    return if @chat.invite_type == 'with_invite' && chat_invite.chat_id != params[:chat_id]
+
     @chat_user = ChatUser.new(chat_user_params)
     @chat_user.user_id = current_user.id
     if @chat_user.save
-      @chat = Chat.find(@chat_user.chat_id)
       redirect_to chat_path(@chat), notice: t('notice.create.chat_user')
     else
       render :new, status: :unprocessable_entity

@@ -1,0 +1,22 @@
+<%= form_with(model: chat_user, local: true) do |form| %>
+    <%= render 'shared/form_errors_messages', object: form.object %>
+
+    <div class="container-fluid">
+        <%= form.hidden_field :chat_id, value: params[:chat_id] %>
+        <%= form.hidden_field :invite_key, value: params[:invite_key] %>
+        <div class="row">
+            <div class="col-12">
+                <%= t('.instruction') %>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div>
+                <%= form.button nil, class: "btn btn-outline-success" do %>
+                    <%= t('button.submit') %>
+                <% end %>
+            </div>
+        </div>
+    </div>
+
+<% end %>

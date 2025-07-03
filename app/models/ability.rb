@@ -30,6 +30,10 @@ class Ability
       ChatUser.where(chat_id: message.chat_id, user_role_in_chat: %w[chat_admin chat_moderator])
               .pluck(:user_id).include?(user.id)
     end
+    can %i[create update destroy], ChatInvite do |chat_invite|
+      ChatUser.where(chat_id: chat_invite.chat_id,
+                     user_role_in_chat: 'chat_admin').pluck(:user_id).include?(user.id)
+    end
 
     return unless user.admin?
 
