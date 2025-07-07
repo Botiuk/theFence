@@ -15,9 +15,9 @@ class ChatsController < ApplicationController
   end
 
   def show
-    @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).first
+    @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).last
     @pagy, @messages = pagy(Message.includes(:chat).where(chat_id: @chat.id).order(:created_at), limit: 10)
-    @chat_invite = ChatInvite.where(chat_id: @chat.id).first if @chat.invite_type == 'with_invite'
+    @chat_invite = ChatInvite.where(chat_id: @chat.id).last if @chat.invite_type == 'with_invite'
   end
 
   def new
@@ -57,7 +57,7 @@ class ChatsController < ApplicationController
   private
 
   def cheking_chat_invite
-    chat_invite = ChatInvite.where(chat_id: @chat.id).first
+    chat_invite = ChatInvite.where(chat_id: @chat.id).last
     if @chat.invite_type == 'with_invite'
       return if chat_invite.present?
 
@@ -69,8 +69,6 @@ class ChatsController < ApplicationController
 
   def set_chat
     @chat = Chat.find(params[:id])
-  rescue ActiveRecord::RecordNotFound
-    redirect_to root_path
   end
 
   def chat_params

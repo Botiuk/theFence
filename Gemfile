@@ -53,7 +53,7 @@ gem 'devise-i18n', '1.14.0'
 gem 'cancancan', '3.6.1'
 
 # Agnostic pagination in plain ruby
-gem 'pagy', '9.3.4'
+gem 'pagy', '9.3.5'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

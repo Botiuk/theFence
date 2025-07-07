@@ -11,4 +11,8 @@ class ApplicationController < ActionController::Base
   rescue_from CanCan::AccessDenied do |_exception|
     redirect_to root_url, alert: t('alert.cancan_access_denied')
   end
+
+  rescue_from ActiveRecord::RecordNotFound do
+    redirect_to root_path
+  end
 end

@@ -5,9 +5,6 @@ class ChatInvitesController < ApplicationController
   authorize_resource
 
   def create
-    chat_invite_uniq = ChatInvite.where(chat_id: params[:chat_id]).first
-    return if chat_invite_uniq.present?
-
     @chat_invite = ChatInvite.new(chat_invite_params)
     @chat_invite.invite_key = "#{@chat_invite.chat_id}#{SecureRandom.base64(10)}"
     if @chat_invite.save
@@ -36,8 +33,6 @@ class ChatInvitesController < ApplicationController
 
   def set_chat_invite
     @chat_invite = ChatInvite.find(params[:id])
-  rescue ActiveRecord::RecordNotFound
-    redirect_to root_path
   end
 
   def chat_invite_params

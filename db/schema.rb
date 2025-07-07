@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_02_081042) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_07_082034) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -28,6 +28,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_02_081042) do
     t.integer "user_role_in_chat", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "invite_key"
     t.index ["chat_id"], name: "index_chat_users_on_chat_id"
     t.index ["user_id", "chat_id"], name: "index_chat_users_on_user_id_and_chat_id", unique: true
     t.index ["user_id"], name: "index_chat_users_on_user_id"

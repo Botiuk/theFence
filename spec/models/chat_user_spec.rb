@@ -19,6 +19,11 @@ RSpec.describe ChatUser do
       expect(chat_user).not_to be_valid
     end
 
+    it 'is valid without a invite_key' do
+      chat_user = build(:chat_user, invite_key: nil)
+      expect(chat_user).to be_valid
+    end
+
     it 'is not valid with not unique pair user_id-chat_id' do
       chat_user_one = create(:chat_user)
       chat_user_two = build(:chat_user, chat_id: chat_user_one.chat_id,

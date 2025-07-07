@@ -24,8 +24,6 @@ class MessagesController < ApplicationController
 
   def set_message
     @message = Message.find(params[:id])
-  rescue ActiveRecord::RecordNotFound
-    redirect_to root_path
   end
 
   def message_params
