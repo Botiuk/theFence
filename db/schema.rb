@@ -10,9 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_07_082034) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_08_091949) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "chat_banned_users", force: :cascade do |t|
+    t.bigint "chat_id", null: false
+    t.bigint "banned_user_id", null: false
+    t.bigint "who_banned_id", null: false
+    t.string "why_banned", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["banned_user_id"], name: "index_chat_banned_users_on_banned_user_id"
+    t.index ["chat_id"], name: "index_chat_banned_users_on_chat_id"
+    t.index ["who_banned_id"], name: "index_chat_banned_users_on_who_banned_id"
+  end
 
   create_table "chat_invites", force: :cascade do |t|
     t.bigint "chat_id", null: false
@@ -69,6 +81,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_07_082034) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "chat_banned_users", "chats"
+  add_foreign_key "chat_banned_users", "users", column: "banned_user_id"
+  add_foreign_key "chat_banned_users", "users", column: "who_banned_id"
   add_foreign_key "chat_invites", "chats"
   add_foreign_key "chat_users", "chats"
   add_foreign_key "chat_users", "users"

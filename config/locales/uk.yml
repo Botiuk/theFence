@@ -79,6 +79,8 @@ uk:
           chat_user: "Користувач"
           chat_admin: "Адміністратор"
           chat_moderator: "Модератор"
+      chat_banned_user:
+        why_banned: "Причина бану"
 
   validation:
     chat:

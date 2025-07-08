@@ -7,6 +7,14 @@ class User < ApplicationRecord
 
   has_many :chat_users, dependent: :destroy
   has_many :messages, dependent: :destroy
+  has_many :banned_user_chat_banned_users, class_name: 'ChatBannedUser',
+                                           foreign_key: 'banned_user_id',
+                                           dependent: :destroy,
+                                           inverse_of: :user
+  has_many :who_banned_chat_banned_users, class_name: 'ChatBannedUser',
+                                          foreign_key: 'who_banned_id',
+                                          dependent: :destroy,
+                                          inverse_of: :user
 
   enum :role, { user: 0, admin: 1 }, default: :user
 end
