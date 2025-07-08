@@ -48,6 +48,28 @@ RSpec.describe 'ChatUsers' do
       expect(flash[:notice]).to include(I18n.t('notice.chat_user_exist'))
     end
 
+    it 'cannot GET new to chat wich need invite without params invite_key' do
+      chat = create(:chat, invite_type: 'with_invite')
+      get new_chat_user_path(chat_id: chat.id)
+      expect(response).to redirect_to(chats_path)
+      expect(flash[:alert]).to include(I18n.t('alert.chat_user.need_invite'))
+    end
+
+    it 'cannot GET new to chat wich need invite with wrong invite_key' do
+      chat = create(:chat, invite_type: 'with_invite')
+      create(:chat_invite, chat_id: chat.id, invite_key: '12345')
+      get new_chat_user_path(chat_id: chat.id, invite_key: 'abcd')
+      expect(response).to redirect_to(chats_path)
+      expect(flash[:alert]).to include(I18n.t('alert.chat_user.wrong_invite'))
+    end
+
+    it 'can GET new to chat wich need invite with true invite_key' do
+      chat = create(:chat, invite_type: 'with_invite')
+      chat_invite = create(:chat_invite, chat_id: chat.id)
+      get new_chat_user_path(chat_id: chat.id, invite_key: chat_invite.invite_key)
+      expect(response).to be_successful
+    end
+
     it 'can POST create' do
       chat = create(:chat)
       post chat_users_path,

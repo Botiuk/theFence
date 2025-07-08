@@ -10,6 +10,8 @@ class ChatUsersController < ApplicationController
       user_in_chat = ChatUser.where(user_id: current_user.id, chat_id: params[:chat_id]).last
       if user_in_chat.present?
         redirect_to @chat, notice: t('notice.chat_user_exist')
+      elsif @chat.invite_type == 'with_invite'
+        check_invite
       else
         @chat_user = ChatUser.new
       end
@@ -25,8 +27,8 @@ class ChatUsersController < ApplicationController
     if @chat.invite_type == 'with_invite'
       return if @chat_user.invite_key.blank?
 
-      chat_invite = ChatInvite.where(invite_key: @chat_user.invite_key).last
-      return if chat_invite.blank? || chat_invite.chat_id != @chat_user.chat_id
+      chat_invite = ChatInvite.where(invite_key: @chat_user.invite_key, chat_id: @chat_user.chat_id).last
+      return if chat_invite.blank?
 
     end
     if @chat_user.save
@@ -50,6 +52,19 @@ class ChatUsersController < ApplicationController
   end
 
   private
+
+  def check_invite
+    if params[:invite_key].present?
+      chat_invite = ChatInvite.where(invite_key: params[:invite_key], chat_id: params[:chat_id]).last
+      if chat_invite.present?
+        @chat_user = ChatUser.new
+      else
+        redirect_to chats_path, alert: t('alert.chat_user.wrong_invite')
+      end
+    else
+      redirect_to chats_path, alert: t('alert.chat_user.need_invite')
+    end
+  end
 
   def set_chat_user
     @chat_user = ChatUser.find(params[:id])
