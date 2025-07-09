@@ -6,12 +6,14 @@ Metrics/AbcSize:
   Exclude:
     - 'app/models/ability.rb'
     - 'app/controllers/chat_users_controller.rb'
+    - 'app/controllers/chat_banned_users_controller.rb'
 
 Metrics/MethodLength:
   Exclude:
     - 'db/migrate/20250521085245_devise_create_users.rb'
     - 'app/models/ability.rb'
     - 'app/controllers/chat_users_controller.rb'
+    - 'app/controllers/chat_banned_users_controller.rb'
 
 RSpec/RepeatedExample:
   Exclude:

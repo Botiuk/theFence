@@ -28,6 +28,7 @@ uk:
     add:
       chat: "+ чат"
       chat_user: "Підписатися"
+      chat_banned_user: "Забанити"
     delete_chat: "Видалити чат"
     delete_chat_confirm: "Точно повністтю видалити цей чат?"
     change_chat_invite_confirm: "Точно оновити код запрошення?"
@@ -43,6 +44,8 @@ uk:
       active: "Розбанити"
       banned: "Забанити"
     change_chat_status_confirm: "Точно змінити статус каналу?"
+    delete_chat_banned_user: "Розбанити"
+    delete_chat_banned_user_confirm: "Точно розбанити цього користувача?"
 
   forms:
     messages:
@@ -92,6 +95,7 @@ uk:
       chat_user: "Ви підписались на чат"
       message: "Ви створили повідомлення"
       chat_invite: "Код-запрошення для чату створено"
+      chat_banned_user: "Користувача забанено"
     update:
       chat: "Чат успішно оновлено"
       chat_user: "Ви змінили роль підписника на чаті"
@@ -101,6 +105,7 @@ uk:
       chat_user: "Ви відписались з чату"
       message: "Ви видалили повідомлення"
       chat_invite: "Код-запрошення для чату видалено"
+      chat_banned_user: "Користувача розбанено"
     chat_user_exist: "Ви уже підписані на цей канал"
 
   alert:
@@ -159,3 +164,18 @@ uk:
       title: "Підписка на чат"
     form:
       instruction: "Ви точно хочете підписатися на цей чат?"
+
+  chat_banned_users:
+    index:
+      title: "Забанені користувачі чату"
+      banned_user: "Забанений"
+      who_banned: "Хто забанив"
+      why_banned: "Причина бану"
+      chat_banned_users_empty: "Немає забанених користувачів"
+    form:
+      banned_user_email: "Пошта користувача, якого буде забанено:"
+      why_banned: "Причина бану:"
+      placeholder:
+        why_banned: "Коротко опишіть причину бану"
+    new:
+      title: "Забанити користувача у чаті"

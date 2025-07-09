@@ -1,0 +1,35 @@
+<%= form_with(model: chat_banned_user, local: true) do |form| %>
+    <%= render 'shared/form_errors_messages', object: form.object %>
+
+    <div class="container-fluid">
+        <%= form.hidden_field :chat_id, value: params[:chat_id] || form.object.chat_id %>
+        <%= form.hidden_field :banned_user_id, value: params[:banned_user_id] || form.object.banned_user_id %>
+
+        <div class="row">
+            <div class="col-12">
+                <%= t('.banned_user_email') %>
+                <% if @chat.message_type == "anonimus" %>
+                    <%= "#{@banned_user.email.chars[0..2].join}***@#{@banned_user.email.split('@')[1]}" %>
+                <% else %>
+                    <%= @banned_user.email %>
+                <% end %>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <%= form.label :why_banned, t('.why_banned'), class: "form-label" %>
+                <%= form.text_field :why_banned,  placeholder: t('.placeholder.why_banned'), autofocus: true, class: "form-control" %>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div>
+                <%= form.button nil, class: "btn btn-outline-success" do %>
+                    <%= t('button.submit') %>
+                <% end %>
+            </div>
+        </div>
+    </div>
+
+<% end %>

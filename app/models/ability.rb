@@ -34,6 +34,11 @@ class Ability
       ChatUser.where(chat_id: chat_invite.chat_id,
                      user_role_in_chat: 'chat_admin').pluck(:user_id).include?(user.id)
     end
+    can %i[index create destroy], ChatBannedUser do |chat_banned_user|
+      ChatUser.where(chat_id: chat_banned_user.chat_id, user_role_in_chat: 'chat_moderator')
+              .or(ChatUser.where(chat_id: chat_banned_user.chat_id, user_role_in_chat: 'chat_admin'))
+              .pluck(:user_id).include?(user.id)
+    end
 
     return unless user.admin?
 

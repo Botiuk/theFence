@@ -1,0 +1,18 @@
+<tr id="<%= dom_id chat_banned_user %>" class="text-center">
+    <td style="width: 20%;">
+    <% if chat_banned_user.chat.message_type == "anonimus" %>
+        <%= "#{chat_banned_user.banned_user.email.chars[0..2].join}***@#{chat_banned_user.banned_user.email.split('@')[1]}" %>
+    <% else %>
+        <%= chat_banned_user.banned_user.email %>
+    <% end %>
+    </td>
+    <td style="width: 20%;">
+        <%= chat_banned_user.who_banned.email %>
+    </td>
+    <td style="width: 50%;">
+        <%= chat_banned_user.why_banned %>
+    </td>
+    <td style="width: 10%;">
+        <%= button_to t('button.delete_chat_banned_user'), chat_banned_user, method: :delete, data: { turbo_confirm: t('button.delete_chat_banned_user_confirm') }, class: "btn btn-danger btn-sm" %>
+    </td>
+</tr>

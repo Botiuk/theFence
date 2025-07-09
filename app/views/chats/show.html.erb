@@ -41,6 +41,12 @@
     <i class="bi bi-people-fill"></i> <%= @chat.chat_users.count %>
 <% end %>
 
+<% if @chat_user.present? && (@chat_user.chat_admin? || @chat_user.chat_moderator?) %>
+    <%= link_to chat_banned_users_path(chat_id: @chat.id), class: "text-decoration-none" do %>
+        <i class="bi bi-person-fill-slash"></i> <%= @chat.chat_banned_users.count %>
+    <% end %>
+<% end %>
+
 <% unless @messages.empty? %>
     <div class="row" id="messages">
         <%= turbo_stream_from @chat, "messages" %>

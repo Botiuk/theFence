@@ -1,0 +1,23 @@
+<% content_for(:title, "#{t('appname')}/#{@chat.name}/#{t('.title')}") %>
+
+<div class="row mb-2">
+    <div class="col"><h4><%= t('.title') %> "<%= link_to @chat.name, @chat, class: "text-reset" %>"</h4></div>
+</div>
+
+<% if @chat_banned_users.present? %>
+    <div class="table-responsive">
+        <table class="table align-middle table-success table-striped table-bordered border-success-subtle">
+            <tr class="text-center">
+                <th style="width: 20%;"><%= t('.banned_user') %></th>
+                <th style="width: 20%;"><%= t('.who_banned') %></th>
+                <th style="width: 50%;"><%= t('.why_banned') %></th>
+                <th style="width: 10%;"></th>
+            </tr>
+            <% @chat_banned_users.each do |chat_banned_user| %>
+                <%= render chat_banned_user %>
+            <% end %>
+        </table>
+    </div>
+<% else %>
+    <%= t('.chat_banned_users_empty') %>
+<% end %>
