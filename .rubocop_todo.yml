@@ -25,3 +25,4 @@ RSpec/ExampleLength:
     - 'spec/requests/chat_users_spec.rb'
     - 'spec/requests/messages_spec.rb'
     - 'spec/requests/chat_invites_spec.rb'
+    - 'spec/requests/chat_banned_users_spec.rb'

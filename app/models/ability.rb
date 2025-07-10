@@ -34,14 +34,16 @@ class Ability
       ChatUser.where(chat_id: chat_invite.chat_id,
                      user_role_in_chat: 'chat_admin').pluck(:user_id).include?(user.id)
     end
-    can %i[index create destroy], ChatBannedUser do |chat_banned_user|
-      ChatUser.where(chat_id: chat_banned_user.chat_id, user_role_in_chat: 'chat_moderator')
-              .or(ChatUser.where(chat_id: chat_banned_user.chat_id, user_role_in_chat: 'chat_admin'))
-              .pluck(:user_id).include?(user.id)
+    can :index, ChatBannedUser
+    can %i[create destroy], ChatBannedUser do |chat_banned_user|
+      ChatUser.where(chat_id: chat_banned_user.chat_id, user_role_in_chat: %w[chat_admin chat_moderator])
+              .pluck(:user_id)
+              .include?(user.id) && ChatUser.where(chat_id: chat_banned_user.chat_id, user_role_in_chat: 'chat_user')
+                                            .pluck(:user_id).include?(chat_banned_user.banned_user_id)
     end
 
     return unless user.admin?
 
-    can %i[read update chat_users], Chat
+    can %i[read update], Chat
   end
 end

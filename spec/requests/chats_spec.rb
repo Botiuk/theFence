@@ -215,10 +215,11 @@ RSpec.describe 'Chats' do
       expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
 
-    it 'can GET chat_users' do
+    it 'cannot GET chat_users' do
       chat = create(:chat)
       get chat_users_path(id: chat.id)
-      expect(response).to be_successful
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
   end
 end

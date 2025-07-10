@@ -6,7 +6,7 @@ RSpec.describe 'ChatUsers' do
   describe 'not registered user management' do
     let(:chat) { create(:chat) }
 
-    it 'can PUT update' do
+    it 'cannot PUT update' do
       chat_user = create(:chat_user, chat_id: chat.id, user_role_in_chat: 'chat_user')
       put chat_user_path(chat_user), params: { chat_user: { user_role_in_chat: 'chat_moderator' } }
       expect(chat_user.reload.user_role_in_chat).to eq('chat_user')
@@ -14,7 +14,7 @@ RSpec.describe 'ChatUsers' do
       expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
     end
 
-    it 'can DELETE destroy' do
+    it 'cannot DELETE destroy' do
       chat_user = create(:chat_user, chat_id: chat.id)
       delete chat_user_path(chat_user)
       expect(response).to redirect_to(new_user_session_path)
