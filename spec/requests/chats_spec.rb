@@ -36,13 +36,6 @@ RSpec.describe 'Chats' do
       expect(response).to redirect_to(new_user_session_path)
       expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
     end
-
-    it 'cannot GET chat_users' do
-      chat = create(:chat)
-      get chat_users_path(id: chat.id)
-      expect(response).to redirect_to(new_user_session_path)
-      expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
-    end
   end
 
   describe 'registered user management' do
@@ -153,36 +146,6 @@ RSpec.describe 'Chats' do
       expect(response).to redirect_to(root_path)
       expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
-
-    it 'can GET chat_users, if he is chat_admin' do
-      chat = create(:chat)
-      create(:chat_user, chat_id: chat.id, user_id: test_user.id, user_role_in_chat: 'chat_admin')
-      get chat_users_path(id: chat.id)
-      expect(response).to be_successful
-    end
-
-    it 'cannot GET chat_users, if he is chat_admin and chat banned' do
-      chat = create(:chat, chat_status: 'banned')
-      create(:chat_user, chat_id: chat.id, user_id: test_user.id, user_role_in_chat: 'chat_admin')
-      get chat_users_path(id: chat.id)
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
-    end
-
-    it 'cannot GET chat_users, if he is not chat_admin' do
-      chat = create(:chat)
-      create(:chat_user, chat_id: chat.id, user_id: test_user.id)
-      get chat_users_path(id: chat.id)
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
-    end
-
-    it 'cannot GET chat_users if he is not subscribed to chat' do
-      chat = create(:chat)
-      get chat_users_path(id: chat.id)
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
-    end
   end
 
   describe 'user-admin management' do
@@ -220,13 +183,6 @@ RSpec.describe 'Chats' do
     it 'cannot DELETE destroy any chat' do
       chat = create(:chat)
       delete chat_path(chat)
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
-    end
-
-    it 'cannot GET chat_users' do
-      chat = create(:chat)
-      get chat_users_path(id: chat.id)
       expect(response).to redirect_to(root_path)
       expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end

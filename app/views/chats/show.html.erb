@@ -34,7 +34,7 @@
 </div>
 
 <% if @chat_user.present? && @chat_user.chat_admin? %>
-    <%= link_to chat_users_path(id: @chat.id), class: "text-decoration-none" do %>
+    <%= link_to chat_users_path(chat_id: @chat.id), class: "text-decoration-none" do %>
         <i class="bi bi-people-fill"></i> <%= @chat.chat_users.count %>
     <% end %>
 <% else %>

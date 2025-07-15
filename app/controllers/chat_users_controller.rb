@@ -4,6 +4,23 @@ class ChatUsersController < ApplicationController
   before_action :set_chat_user, only: %i[update destroy]
   authorize_resource
 
+  def index
+    if params[:chat_id].present?
+      @chat = Chat.find(params[:chat_id])
+      chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id,
+                                 user_role_in_chat: %w[chat_admin chat_moderator]).last
+      if chat_user.present?
+        @chat_users = ChatUser.includes(:user, :chat).where(chat_id: @chat.id)
+                              .order('user_role_in_chat desc', 'users.email')
+        @banned_in_chat_users = ChatBannedUser.where(chat_id: @chat.id).pluck(:banned_user_id)
+      else
+        redirect_to root_path, alert: t('alert.cancan_access_denied')
+      end
+    else
+      redirect_to chats_path
+    end
+  end
+
   def new
     if params[:chat_id].present?
       @chat = Chat.find(params[:chat_id])

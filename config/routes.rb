@@ -12,10 +12,8 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  get '/chat_users', to: 'chats#chat_users'
-
   resources :chats
-  resources :chat_users, only: %i[new create update destroy]
+  resources :chat_users, only: %i[index new create update destroy]
   resources :messages, only: %i[show create destroy]
   resources :chat_invites, only: %i[create update destroy]
   resources :chat_banned_users, only: %i[index new create destroy]

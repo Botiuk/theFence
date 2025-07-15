@@ -53,12 +53,14 @@ RSpec.describe 'ChatBannedUsers' do
       create(:chat_user, chat_id: chat.id, user_id: test_user.id,
                          user_role_in_chat: 'chat_user')
       get chat_banned_users_path(chat_id: chat.id)
-      expect(response).to redirect_to(chats_path)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
 
     it 'cannot GET index if he is not subscribed' do
       get chat_banned_users_path(chat_id: chat.id)
-      expect(response).to redirect_to(chats_path)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
 
     it 'can GET new if chat admin or moderator and params chat_id and banned_user_id present' do

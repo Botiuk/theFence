@@ -13,7 +13,7 @@ class ChatBannedUsersController < ApplicationController
         @chat_banned_users = ChatBannedUser.includes(:banned_user, :who_banned)
                                            .where(chat_id: @chat.id).order('users.email')
       else
-        redirect_to chats_path
+        redirect_to root_path, alert: t('alert.cancan_access_denied')
       end
     else
       redirect_to chats_path

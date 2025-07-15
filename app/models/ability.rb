@@ -9,7 +9,7 @@ class Ability
     return if user.blank?
 
     can %i[index create], Chat
-    can %i[update destroy chat_users], Chat do |chat|
+    can %i[update destroy], Chat do |chat|
       chat.chat_status == 'active' && ChatUser.where(chat_id: chat.id, user_role_in_chat: 'chat_admin')
                                               .pluck(:user_id).include?(user.id)
     end
@@ -19,6 +19,7 @@ class Ability
     cannot :show, Chat do |chat|
       ChatBannedUser.where(chat_id: chat.id).pluck(:banned_user_id).include?(user.id)
     end
+    can :index, ChatUser
     can %i[create destroy], ChatUser do |chat_user|
       chat_user.user_id == user.id
     end

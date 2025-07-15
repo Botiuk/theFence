@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ChatsController < ApplicationController
-  before_action :set_chat, only: %i[edit update show destroy chat_users]
+  before_action :set_chat, only: %i[edit update show destroy]
   after_action :cheking_chat_invite, only: %i[create update]
   authorize_resource
 
@@ -48,12 +48,6 @@ class ChatsController < ApplicationController
   def destroy
     @chat.destroy
     redirect_to chats_path, notice: t('notice.destroy.chat')
-  end
-
-  def chat_users
-    @chat_users = ChatUser.includes(:user, :chat).where(chat_id: @chat.id)
-                          .order('user_role_in_chat desc', 'users.email')
-    @banned_in_chat_users = ChatBannedUser.where(chat_id: @chat.id).pluck(:banned_user_id)
   end
 
   private

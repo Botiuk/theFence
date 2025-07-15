@@ -28,7 +28,7 @@ uk:
     add:
       chat: "+ чат"
       chat_user: "Підписатися"
-      chat_banned_user: "Забанити"
+      chat_banned_user: "Забанити користувача"
     delete_chat: "Видалити чат"
     delete_chat_confirm: "Точно повністтю видалити цей чат?"
     change_chat_invite_confirm: "Точно оновити код запрошення?"
@@ -41,8 +41,8 @@ uk:
       chat_moderator: "Модератор"
     change_role_confirm: "Точно змінити роль цього користувача на чаті?"
     chat_status:
-      active: "Розбанити"
-      banned: "Забанити"
+      active: "Розбанити чат"
+      banned: "Забанити чат"
     change_chat_status_confirm: "Точно змінити статус каналу?"
     delete_chat_banned_user: "Розбанити"
     delete_chat_banned_user_confirm: "Точно розбанити цього користувача?"
@@ -143,12 +143,7 @@ uk:
       chat_status: "Статус чату:"
       placeholder:
         name: "введіть назву чату"
-        description: "введіть опис чату (опис можна залишити пустим)"
-    chat_users:
-      title: "Користувачі чату"
-      email: "Електронна пошта"
-      role: "Роль"
-      change_role: "Змінити роль"
+        description: "введіть опис чату (опис можна залишити пустим)"    
     show:
       placeholder:
         message_text: "Введіть своє повідомлення"
@@ -162,6 +157,11 @@ uk:
       ago: "тому"
 
   chat_users:
+    index:
+      title: "Користувачі чату"
+      email: "Електронна пошта"
+      role: "Роль"
+      change_role: "Змінити роль"
     new:
       title: "Підписка на чат"
     form:
