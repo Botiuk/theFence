@@ -16,6 +16,9 @@ class Ability
     can :show, Chat do |chat|
       chat.chat_status == 'active' && ChatUser.where(chat_id: chat.id).pluck(:user_id).include?(user.id)
     end
+    cannot :show, Chat do |chat|
+      ChatBannedUser.where(chat_id: chat.id).pluck(:banned_user_id).include?(user.id)
+    end
     can %i[create destroy], ChatUser do |chat_user|
       chat_user.user_id == user.id
     end

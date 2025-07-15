@@ -11,7 +11,7 @@
                     </table>
                 </div>
                 <div class="card-title mb-1 pb-1">
-                    <%= message.message_text %>
+                    <%= message.message_text.truncate(256, separator: ' ', omission: t('.truncate_omission')) %>
                 </div>
             </div>
         <% end %>

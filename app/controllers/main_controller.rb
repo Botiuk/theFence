@@ -13,7 +13,7 @@ class MainController < ApplicationController
                            .where(chat_users: { user_id: current_user.id, user_role_in_chat: 'chat_moderator' })
                            .order(:name)
     @user_chats = Chat.includes(:chat_users)
-                      .where(chat_users: { user_id: current_user.id, user_role_in_chat: 'chat_user' },
-                             chat_status: 'active').order(:name)
+                      .where(chat_users: { user_id: current_user.id, user_role_in_chat: 'chat_user' }).order(:name)
+    @user_banned_in_chats = ChatBannedUser.where(banned_user_id: current_user.id).pluck(:chat_id)
   end
 end

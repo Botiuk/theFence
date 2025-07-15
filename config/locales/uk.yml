@@ -129,6 +129,7 @@ uk:
       title: "Чати"
     chat_description:
       banned: "Чат забанено за порушення правил"
+      banned_in_chat: "Вас забанено в цьому чаті"
     new:
       title: "Створити новий чат"
     edit:
@@ -156,6 +157,7 @@ uk:
   messages:
     message:
       ago: "тому"
+      truncate_omission: " ... (далі)"
     show:
       ago: "тому"
 
@@ -164,6 +166,8 @@ uk:
       title: "Підписка на чат"
     form:
       instruction: "Ви точно хочете підписатися на цей чат?"
+    chat_user:
+      banned_in_chat: "Забанений"
 
   chat_banned_users:
     index:

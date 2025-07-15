@@ -15,10 +15,14 @@
                     <td class="text-start text-nowrap"><i class="bi bi-people-fill"></i> <%= chat.chat_users.count %> </td>
                     <td class="text-end">
                         <% if (cannot? :show, chat ) && chat.chat_status == "active" && chat.invite_type == "free" %>
-                            <%= button_to t('button.add.chat_user'), chat_users_path, method: :post, params: { chat_user: {chat_id: chat.id} }, class: "btn btn-outline-success btn-sm" %>
+                            <% if @user_banned_in_chats.include?(chat.id) %>
+                                <b class="text-wrap fw-semibold text-warning-emphasis"><%= t('.banned_in_chat') %></b>
+                            <% else %>
+                                <%= button_to t('button.add.chat_user'), chat_users_path, method: :post, params: { chat_user: {chat_id: chat.id} }, class: "btn btn-outline-success btn-sm" %>
+                            <% end %>
                         <% end %>
                         <% if chat.chat_status == "banned" %>
-                            <%= t('.banned') %>
+                            <b class="text-wrap fw-semibold text-danger"><%= t('.banned') %></b>
                         <% end %>
                     </td>
                 </tr>

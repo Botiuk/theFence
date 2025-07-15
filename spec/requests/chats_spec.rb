@@ -72,6 +72,15 @@ RSpec.describe 'Chats' do
       expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
 
+    it 'cannot GET show on which he subscribed if he is banned' do
+      chat = create(:chat)
+      create(:chat_user, chat_id: chat.id, user_id: test_user.id)
+      create(:chat_banned_user, chat_id: chat.id, banned_user_id: test_user.id)
+      get chat_path(chat)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
+    end
+
     it 'cannot GET show chat on which he is not subscribed' do
       chat = create(:chat)
       get chat_path(chat)

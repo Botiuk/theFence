@@ -7,6 +7,7 @@ Metrics/AbcSize:
     - 'app/models/ability.rb'
     - 'app/controllers/chat_users_controller.rb'
     - 'app/controllers/chat_banned_users_controller.rb'
+    - 'app/controllers/main_controller.rb'
 
 Metrics/MethodLength:
   Exclude:

@@ -12,6 +12,7 @@ class ChatsController < ApplicationController
       @pagy, @chats = pagy(Chat.includes(:chat_users).where(chat_type: 'public_chat', chat_status: 'active')
                                .order(:name), limit: 30)
     end
+    @user_banned_in_chats = ChatBannedUser.where(banned_user_id: current_user.id).pluck(:chat_id)
   end
 
   def show
@@ -52,6 +53,7 @@ class ChatsController < ApplicationController
   def chat_users
     @chat_users = ChatUser.includes(:user, :chat).where(chat_id: @chat.id)
                           .order('user_role_in_chat desc', 'users.email')
+    @banned_in_chat_users = ChatBannedUser.where(chat_id: @chat.id).pluck(:banned_user_id)
   end
 
   private

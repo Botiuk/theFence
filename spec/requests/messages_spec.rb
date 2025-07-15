@@ -15,6 +15,7 @@ RSpec.describe 'Messages' do
       create(:chat_user, chat_id: chat.id, user_id: test_user.id,
                          user_role_in_chat: 'chat_user')
       message = create(:message, chat_id: chat.id)
+      create(:chat_user, chat_id: message.chat_id, user_id: message.user_id)
       get message_path(message)
       expect(response).to be_successful
     end
@@ -51,6 +52,7 @@ RSpec.describe 'Messages' do
       create(:chat_user, chat_id: chat.id, user_id: test_user.id,
                          user_role_in_chat: %w[chat_admin chat_moderator].sample)
       message = create(:message, chat_id: chat.id)
+      create(:chat_user, chat_id: message.chat_id, user_id: message.user_id)
       get message_path(message)
       expect(response).to be_successful
     end

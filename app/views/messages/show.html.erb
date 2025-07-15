@@ -11,7 +11,7 @@
             <tr>
                 <td class="text-start text-nowrap">
                     <%= @message.user.email.split('@')[0] if @message.chat.message_type == 'with_author' %>
-                    <% if can? :create, ChatBannedUser %>
+                    <% if @chat_user.user_role_in_chat == 'chat_user' %>
                         <%= link_to t('button.add.chat_banned_user'), new_chat_banned_user_path(chat_id: @message.chat_id, banned_user_id: @message.user_id), :method => :post, class: "btn btn-outline-danger btn-sm" %>
                     <% end %>
                 </td>

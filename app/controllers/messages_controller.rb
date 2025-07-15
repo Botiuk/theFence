@@ -4,7 +4,9 @@ class MessagesController < ApplicationController
   before_action :set_message, only: %i[show destroy]
   authorize_resource
 
-  def show; end
+  def show
+    @chat_user = ChatUser.where(chat_id: @message.chat_id, user_id: @message.user_id).first
+  end
 
   def create
     @message = Message.new(message_params)
