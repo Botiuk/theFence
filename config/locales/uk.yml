@@ -88,6 +88,8 @@ uk:
   validation:
     chat:
       private_invite: "Приватний чат має бути з запрошенням для нових учасників"
+    private_chat:
+      exsist: "Приватний чат між цими користувачами вже існує"
 
   notice:
     create:

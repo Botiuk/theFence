@@ -11,9 +11,9 @@ class User < ApplicationRecord
                                            dependent: :destroy, inverse_of: :user
   has_many :who_banned_chat_banned_users, class_name: 'ChatBannedUser', foreign_key: 'who_banned_id',
                                           dependent: :destroy, inverse_of: :user
-  has_many :user_send_private_messages, class_name: 'PrivateMessages', foreign_key: 'user_send_id',
+  has_many :user_send_private_messages, class_name: 'PrivateChat', foreign_key: 'user_send_id',
                                         dependent: :destroy, inverse_of: :user
-  has_many :user_received_private_messages, class_name: 'PrivateMessages', foreign_key: 'user_received_id',
+  has_many :user_received_private_messages, class_name: 'PrivateChat', foreign_key: 'user_received_id',
                                             dependent: :destroy, inverse_of: :user
 
   enum :role, { user: 0, admin: 1 }, default: :user
