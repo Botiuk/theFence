@@ -7,11 +7,9 @@ class ChatInvitesController < ApplicationController
   def create
     @chat_invite = ChatInvite.new(chat_invite_params)
     @chat_invite.invite_key = "#{@chat_invite.chat_id}#{SecureRandom.base64(10)}"
-    if @chat_invite.save
-      redirect_to chat_path(id: @chat_invite.chat_id), notice: t('notice.create.chat_invite')
-    else
-      render :new, status: :unprocessable_entity
-    end
+    return unless @chat_invite.save
+
+    redirect_to chat_path(id: @chat_invite.chat_id), notice: t('notice.create.chat_invite')
   end
 
   def update

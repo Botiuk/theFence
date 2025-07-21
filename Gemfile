@@ -72,7 +72,7 @@ group :development do
   gem 'web-console', '4.2.1'
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
-  gem 'brakeman', '7.0.2', require: false
+  gem 'brakeman', '7.1.0', require: false
 
   # RuboCop is a Ruby code style checking and code formatting tool.
   gem 'rubocop', '1.78.0', require: false

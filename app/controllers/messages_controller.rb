@@ -6,6 +6,9 @@ class MessagesController < ApplicationController
 
   def show
     @chat_user = ChatUser.where(chat_id: @message.chat_id, user_id: @message.user_id).first
+    @private_chat = PrivateChat.where(user_send_id: current_user.id, user_received_id: @message.user_id)
+                               .or(PrivateChat.where(user_send_id: @message.user_id, user_received_id: current_user.id))
+                               .first
   end
 
   def create

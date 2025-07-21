@@ -14,6 +14,7 @@ uk:
     logout: "Вийти"
     edit_profile: "Редагувати профіль"
     chats: "Чати"
+    private_chats: "Приватні переписки"
 
   button:
     submit: "Підтвердити"
@@ -29,6 +30,7 @@ uk:
       chat: "+ чат"
       chat_user: "Підписатися"
       chat_banned_user: "Забанити користувача"
+      private_chat: "Написати в приват"
     delete_chat: "Видалити чат"
     delete_chat_confirm: "Точно повністтю видалити цей чат?"
     change_chat_invite_confirm: "Точно оновити код запрошення?"
@@ -46,6 +48,7 @@ uk:
     change_chat_status_confirm: "Точно змінити статус каналу?"
     delete_chat_banned_user: "Розбанити"
     delete_chat_banned_user_confirm: "Точно розбанити цього користувача?"
+    delete_message: "Видалити повідомлення"
 
   forms:
     messages:
@@ -98,6 +101,7 @@ uk:
       message: "Ви створили повідомлення"
       chat_invite: "Код-запрошення для чату створено"
       chat_banned_user: "Користувача забанено"
+      private_chat: "Ви почали приватну переписку"
     update:
       chat: "Чат успішно оновлено"
       chat_user: "Ви змінили роль підписника на чаті"
@@ -157,6 +161,7 @@ uk:
       truncate_omission: " ... (далі)"
     show:
       ago: "тому"
+      this_is_my: "Я"
 
   chat_users:
     index:
@@ -185,3 +190,9 @@ uk:
         why_banned: "Коротко опишіть причину бану"
     new:
       title: "Забанити користувача у чаті"
+
+  private_chats:
+    index:
+      title: "Приватні переписки"
+    show:
+      title: "Приватна переписка з"

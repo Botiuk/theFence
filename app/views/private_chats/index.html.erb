@@ -1,0 +1,11 @@
+<div class="row mb-2">
+    <div class="col"><h4><%= t('.title') %></h4></div>
+</div>
+
+<% if @private_chats.present? %>
+    <div class="row">
+        <% @private_chats.each do |private_chat| %>
+            <%= render private_chat %>
+        <% end %>
+    </div>
+<% end %>

@@ -17,6 +17,7 @@ Rails.application.routes.draw do
   resources :messages, only: %i[show create destroy]
   resources :chat_invites, only: %i[create update destroy]
   resources :chat_banned_users, only: %i[index new create destroy]
+  resources :private_chats, only: %i[index show create update]
   # Defines the root path route ("/")
   root 'main#index'
 end
