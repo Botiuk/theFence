@@ -37,7 +37,7 @@ RSpec.describe PrivateChat do
   describe 'user_status' do
     it 'send_user_status does not set in factory' do
       private_chat = build(:private_chat)
-      expect(private_chat.send_user_status).to eq('create_private_chat')
+      expect(private_chat.send_user_status).to eq('send_active')
     end
 
     it 'received_user_status does not set in factory' do

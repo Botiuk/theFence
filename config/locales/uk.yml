@@ -49,6 +49,12 @@ uk:
     delete_chat_banned_user: "Розбанити"
     delete_chat_banned_user_confirm: "Точно розбанити цього користувача?"
     delete_message: "Видалити повідомлення"
+    private_chat_status:
+      bann: "Забанити"
+      unbann: "Розбанити"
+      confirm_invite: "Прийняти запрошення на приватну переписку"
+      confirm_bann: "Точно заблокувати приватну переписку з користувачем"
+      confirm_unbann: "Точно розблокувати приватну переписку з користувачем"
 
   forms:
     messages:
@@ -108,6 +114,7 @@ uk:
       chat: "Чат успішно оновлено"
       chat_user: "Ви змінили роль підписника на чаті"
       chat_invite: "Код-запрошення для чату оновлено"
+      private_chat: "Статус приватної переписки успішно оновлено"
     destroy:
       chat: "Чат успішно видалено"
       chat_user: "Ви відписались з чату"
@@ -198,3 +205,13 @@ uk:
       title: "Приватні переписки"
     show:
       title: "Приватна переписка з"
+      placeholder:
+        message_text: "Введіть своє повідомлення"
+      private_chat_status:
+        invite_not_accepted: "Ваше запрошення до приватної переписки очікує підтвердження"
+        invite: "Вас запросили до приватної переписки"
+        other_user_bann: "Співрозмовник вас забанив"
+
+  private_chat_messages:
+    private_chat_message:
+      ago: "тому"

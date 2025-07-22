@@ -45,10 +45,10 @@ class Ability
               .include?(user.id) && ChatUser.where(chat_id: chat_banned_user.chat_id, user_role_in_chat: 'chat_user')
                                             .pluck(:user_id).include?(chat_banned_user.banned_user_id)
     end
-    can %i[index create], PrivateChat
-    can %i[show update], PrivateChat do |private_chat|
+    can %i[read create update], PrivateChat do |private_chat|
       private_chat.user_send_id == user.id || private_chat.user_received_id == user.id
     end
+    can :create, PrivateChatMessage
 
     return unless user.admin?
 

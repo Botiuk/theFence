@@ -1,2 +1,62 @@
 <% content_for(:title, "#{t('appname')}/#{@other_user.email.split('@')[0]}") %>
-<h4><%= t('.title') %> <%= @other_user.email.split('@')[0] %></h4>
+<h4>
+    <%= t('.title') %> <%= @other_user.email.split('@')[0] %>
+    <% if @private_chat.send_active? && @private_chat.received_active? %>
+        <% if @private_chat.user_send_id == current_user.id %>
+            <%= button_to t('button.private_chat_status.bann'), @private_chat, method: :patch, params: { private_chat: {received_user_status: "send_block"} }, data: { turbo_confirm: t('button.private_chat_status.confirm_bann') }, class: "btn btn-danger btn-sm", form: {style: 'display:inline-block;'} %>
+        <% else %>
+            <%= button_to t('button.private_chat_status.bann'), @private_chat, method: :patch, params: { private_chat: {send_user_status: "received_block"} }, data: { turbo_confirm: t('button.private_chat_status.confirm_bann') }, class: "btn btn-danger btn-sm", form: {style: 'display:inline-block;'} %>
+        <% end %>
+    <% end %>
+    <% if @private_chat.send_block? &&  @private_chat.user_send_id == current_user.id %>
+        <%= button_to t('button.private_chat_status.unbann'), @private_chat, method: :patch, params: { private_chat: {received_user_status: "received_active"} }, data: { turbo_confirm: t('button.private_chat_status.confirm_unbann') }, class: "btn btn-danger btn-sm", form: {style: 'display:inline-block;'} %>
+    <% end %>
+    <% if @private_chat.received_block? &&  @private_chat.user_received_id == current_user.id %>
+        <%= button_to t('button.private_chat_status.unbann'), @private_chat, method: :patch, params: { private_chat: {send_user_status: "send_active"} }, data: { turbo_confirm: t('button.private_chat_status.confirm_unbann') }, class: "btn btn-danger btn-sm", form: {style: 'display:inline-block;'} %>
+    <% end %>
+</h4>
+
+<% if (@private_chat.send_block? && @private_chat.user_send_id != current_user.id) || (@private_chat.received_block? &&  @private_chat.user_received_id != current_user.id) %>
+    <%= t('.private_chat_status.other_user_bann') %>
+<% end %>
+
+<% unless @private_chat_messages.empty? %>
+    <div class="row" id="private_chat_messages">
+        <%= turbo_stream_from @private_chat, "private_chat_messages" %>
+        <% @private_chat_messages.each do |private_chat_message| %>
+            <%= render 'private_chat_messages/private_chat_message', private_chat_message: private_chat_message %>
+        <% end %>
+    </div>
+
+    <%= render 'shared/pagy' %>
+<% end %>
+
+<% if @private_chat.send_active? && @private_chat.received_active? %>
+    <%= form_with(model: PrivateChatMessage.new) do |form| %>
+        <div class="container-fluid">
+            <%= form.hidden_field :private_chat_id, value: @private_chat.id %>
+            <div class="row">
+                <div class="col-12">
+                    <%= form.text_area :message_text, placeholder: t('.placeholder.message_text'), class: "form-control" %>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div>
+                    <%= form.button nil, class: "btn btn-outline-info" do %>
+                        <%= t('button.send') %>
+                    <% end %>
+                </div>
+            </div>
+        </div>
+    <% end %>
+<% end %>
+
+<% if @private_chat.send_active? && @private_chat.invite_private_chat? %>
+    <% if @private_chat.user_send_id == current_user.id %>
+        <%= t('.private_chat_status.invite_not_accepted') %>
+    <% else %>
+        <%= t('.private_chat_status.invite') %>
+        <%= button_to t('button.submit'), @private_chat, method: :patch, params: { private_chat: {received_user_status: "received_active"} }, data: { turbo_confirm: t('button.private_chat_status.confirm_invite') }, class: "btn btn-success btn-sm", form: {style: 'display:inline-block;'} %>
+        <%= button_to t('button.private_chat_status.bann'), @private_chat, method: :patch, params: { private_chat: {send_user_status: "received_block"} }, data: { turbo_confirm: t('button.private_chat_status.confirm_bann') }, class: "btn btn-danger btn-sm", form: {style: 'display:inline-block;'} %>
+    <% end %>
+<% end %>

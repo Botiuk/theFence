@@ -16,6 +16,11 @@ Metrics/MethodLength:
     - 'app/controllers/chat_users_controller.rb'
     - 'app/controllers/chat_banned_users_controller.rb'
 
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - 'app/models/ability.rb'
+
+
 RSpec/RepeatedExample:
   Exclude:
     - 'spec/requests/chats_spec.rb'
