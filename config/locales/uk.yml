@@ -93,6 +93,8 @@ uk:
       private_invite: "Приватний чат має бути з запрошенням для нових учасників"
     private_chat:
       exsist: "Приватний чат між цими користувачами вже існує"
+    private_chat_message:
+      not_exsist: "Ви не є учасником цієї приватної переписки"
 
   notice:
     create:

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_17_065439) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_22_070407) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -68,6 +68,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_17_065439) do
     t.index ["user_id"], name: "index_messages_on_user_id"
   end
 
+  create_table "private_chat_messages", force: :cascade do |t|
+    t.bigint "private_chat_id", null: false
+    t.bigint "user_id", null: false
+    t.string "message_text", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["private_chat_id"], name: "index_private_chat_messages_on_private_chat_id"
+    t.index ["user_id"], name: "index_private_chat_messages_on_user_id"
+  end
+
   create_table "private_chats", force: :cascade do |t|
     t.bigint "user_send_id", null: false
     t.bigint "user_received_id", null: false
@@ -100,6 +110,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_17_065439) do
   add_foreign_key "chat_users", "users"
   add_foreign_key "messages", "chats"
   add_foreign_key "messages", "users"
+  add_foreign_key "private_chat_messages", "private_chats"
+  add_foreign_key "private_chat_messages", "users"
   add_foreign_key "private_chats", "users", column: "user_received_id"
   add_foreign_key "private_chats", "users", column: "user_send_id"
 end

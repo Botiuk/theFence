@@ -15,6 +15,7 @@ class User < ApplicationRecord
                                         dependent: :destroy, inverse_of: :user
   has_many :user_received_private_messages, class_name: 'PrivateChat', foreign_key: 'user_received_id',
                                             dependent: :destroy, inverse_of: :user
+  has_many :private_chat_messages, dependent: :destroy
 
   enum :role, { user: 0, admin: 1 }, default: :user
 end
