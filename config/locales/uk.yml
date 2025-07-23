@@ -18,6 +18,7 @@ uk:
 
   button:
     submit: "Підтвердити"
+    search: "Пошук"
     send: "Надіслати"
     edit: "Редагувати"
     show: "Детальніше"
@@ -163,6 +164,9 @@ uk:
       placeholder:
         message_text: "Введіть своє повідомлення"
       banned: "Чат забанено адміністрацією за порушення правил"
+    search_form:
+      placeholder:
+        name_search: "Назва чату містить"
 
   messages:
     message:

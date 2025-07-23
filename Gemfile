@@ -55,6 +55,9 @@ gem 'cancancan', '3.6.1'
 # Agnostic pagination in plain ruby
 gem 'pagy', '9.3.5'
 
+# Advanced searching
+gem 'ransack', '4.3.0'
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem 'debug', '1.11.0', platforms: %i[mri windows], require: 'debug/prelude'

@@ -6,12 +6,13 @@ class ChatsController < ApplicationController
   authorize_resource
 
   def index
-    if current_user.admin?
-      @pagy, @chats = pagy(Chat.includes(:chat_users).order(:name), limit: 30)
-    else
-      @pagy, @chats = pagy(Chat.includes(:chat_users).where(chat_type: 'public_chat', chat_status: 'active')
-                               .order(:name), limit: 30)
-    end
+    @q = if current_user.admin?
+           Chat.includes(:chat_users).order(:name).ransack(params[:q])
+         else
+           Chat.includes(:chat_users).where(chat_type: 'public_chat', chat_status: 'active')
+               .order(:name).ransack(params[:q])
+         end
+    @pagy, @chats = pagy(@q.result(distinct: true), limit: 30)
     @user_banned_in_chats = ChatBannedUser.where(banned_user_id: current_user.id).pluck(:chat_id)
   end
 

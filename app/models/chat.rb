@@ -14,4 +14,8 @@ class Chat < ApplicationRecord
   validates :name, presence: true, uniqueness: { case_sensitive: false }
 
   validates_with ChatValidator
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[name description]
+  end
 end
