@@ -1,19 +1,41 @@
-<div class="card text-bg-light mt-1 mb-1">
-    <div class="card-body">
-        <h6 class="card-title fw-bold mb-1 pb-1">
-            <%= chat.name %>
-        </h6>
-        <%= Chat.human_enum_name(:invite_type, chat.invite_type) %>/<%= Chat.human_enum_name(:message_type, chat.message_type) %>
-        <% if chat.description.present? %>
-            <div class="fs-6 fw-light lh-1">
-                (<%= chat.description.truncate(100) %>)
-            </div>
+<% if chat.banned? %>
+    <div class="card text-bg-danger my-1">
+<% else %>
+    <% if chat.public_chat? %>
+        <% if chat.free? && chat.with_author? %>
+            <div class="card text-bg-success my-1">
+        <% elsif chat.free? %>
+            <div class="card text-bg-info my-1">
+        <% elsif chat.with_author? %>
+            <div class="card text-bg-warning my-1">
+        <% else %>
+            <div class="card text-bg-primary bg-opacity-75 my-1">
         <% end %>
-        <div class="fw-light">
-            <table class="table align-middle table-light table-borderless table-sm m-0 p-0">
-                <tr>
-                    <td class="text-start text-nowrap"><i class="bi bi-people-fill"></i> <%= chat.chat_users.count %> </td>
-                    <td class="text-end">
+    <% else %>
+        <% if chat.with_author? %>
+            <div class="card text-bg-secondary my-1">
+        <% else %>
+            <div class="card text-bg-dark my-1">
+        <% end %>
+    <% end %>
+<% end %>
+            <div class="card-body">
+                <h6 class="card-title fw-bold mb-1 pb-1">
+                    <%= chat.name %>
+                </h6>
+                <% if chat.public_chat? %>
+                    <%= Chat.human_enum_name(:invite_type, chat.invite_type) %>/<%= Chat.human_enum_name(:message_type, chat.message_type) %>
+                <% else %>
+                    <%= Chat.human_enum_name(:chat_type, chat.chat_type) %>/<%= Chat.human_enum_name(:message_type, chat.message_type) %>
+                <% end %>
+                <% if chat.description.present? %>
+                    <div class="fs-6 fw-light lh-1">
+                        (<%= chat.description.truncate(100) %>)
+                    </div>
+                <% end %>
+                <div class="fw-light row">
+                    <div class="col text-start text-nowrap"><i class="bi bi-people-fill"></i> <%= chat.chat_users.count %></div>
+                    <div class="col text-end">
                         <% if (cannot? :show, chat ) && chat.chat_status == "active" && chat.invite_type == "free" %>
                             <% if @user_banned_in_chats.include?(chat.id) %>
                                 <b class="text-wrap fw-semibold text-warning-emphasis"><%= t('.banned_in_chat') %></b>
@@ -21,12 +43,10 @@
                                 <%= button_to t('button.add.chat_user'), chat_users_path, method: :post, params: { chat_user: {chat_id: chat.id} }, class: "btn btn-outline-success btn-sm" %>
                             <% end %>
                         <% end %>
-                        <% if chat.chat_status == "banned" %>
-                            <b class="text-wrap fw-semibold text-danger"><%= t('.banned') %></b>
+                        <% if chat.banned? %>
+                            <b class="text-wrap fw-semibold"><%= t('.banned') %></b>
                         <% end %>
-                    </td>
-                </tr>
-            </table>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
-</div>

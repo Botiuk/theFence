@@ -28,8 +28,13 @@
     <% end %>
 </div>
 
+<div class="fw-semibold text-danger"><%= t('.banned') if @chat.banned? %></div>
 <div>
-    <%= Chat.human_enum_name(:invite_type, @chat.invite_type) %>/<%= Chat.human_enum_name(:message_type, @chat.message_type) %><br>
+    <% if @chat.public_chat? %>
+        <%= Chat.human_enum_name(:chat_type, @chat.chat_type) %>/<%= Chat.human_enum_name(:invite_type, @chat.invite_type) %>/<%= Chat.human_enum_name(:message_type, @chat.message_type) %><br>
+    <% else %>
+        <%= Chat.human_enum_name(:chat_type, @chat.chat_type) %>/<%= Chat.human_enum_name(:message_type, @chat.message_type) %><br>
+    <% end %>
     <%= @chat.description %>
 </div>
 
@@ -58,20 +63,22 @@
     <%= render 'shared/pagy' %>
 <% end %>
 
-<%= form_with(model: Message.new) do |form| %>
-    <div class="container-fluid">
-        <%= form.hidden_field :chat_id, value: @chat.id %>
-        <div class="row">
-            <div class="col-12">
-                <%= form.text_area :message_text, placeholder: t('.placeholder.message_text'), class: "form-control" %>
+<% unless @chat.banned? %>
+    <% if @chat_user.present? %>
+        <%= form_with(model: Message.new) do |form| %>
+            <%= form.hidden_field :chat_id, value: @chat.id %>
+            <div class="row">
+                <div class="col-12">
+                    <%= form.text_area :message_text, placeholder: t('.placeholder.message_text'), class: "form-control" %>
+                </div>
             </div>
-        </div>
-        <div class="row mt-2">
-            <div>
-                <%= form.button nil, class: "btn btn-outline-info" do %>
-                    <%= t('button.send') %>
-                <% end %>
+            <div class="row mt-2">
+                <div>
+                    <%= form.button nil, class: "btn btn-outline-success" do %>
+                        <%= t('button.send') %>
+                    <% end %>
+                </div>
             </div>
-        </div>
-    </div>
+        <% end %>
+    <% end %>
 <% end %>

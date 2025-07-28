@@ -16,7 +16,8 @@ class PrivateChatsController < ApplicationController
                   else
                     @private_chat.user_send
                   end
-    @pagy, @private_chat_messages = pagy(PrivateChatMessage.where(private_chat_id: @private_chat.id)
+    @pagy, @private_chat_messages = pagy(PrivateChatMessage.includes(:private_chat, :user)
+                                                           .where(private_chat_id: @private_chat.id)
                                                            .order(:created_at), limit: 10)
   end
 

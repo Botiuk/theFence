@@ -7,7 +7,7 @@ gem 'rails', '8.0.2'
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem 'propshaft', '1.2.1'
 # Use postgresql as the database for Active Record
-gem 'pg', '1.5.9'
+gem 'pg', '1.6.0'
 # Use the Puma web server [https://github.com/puma/puma]
 gem 'puma', '6.6.0'
 # Bundle and transpile JavaScript [https://github.com/rails/jsbundling-rails]
@@ -28,7 +28,7 @@ gem 'tzinfo-data', '1.2024.2', platforms: %i[windows jruby]
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem 'solid_cable', '3.0.11'
 gem 'solid_cache', '1.0.7'
-gem 'solid_queue', '1.2.0'
+gem 'solid_queue', '1.2.1'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', '1.18.6', require: false
@@ -78,7 +78,7 @@ group :development do
   gem 'brakeman', '7.1.0', require: false
 
   # RuboCop is a Ruby code style checking and code formatting tool.
-  gem 'rubocop', '1.78.0', require: false
+  gem 'rubocop', '1.79.0', require: false
   # Automatic Rails code style checking tool.
   gem 'rubocop-rails', '2.32.0', require: false
   # A collection of RuboCop cops to check for performance optimizations in Ruby code.

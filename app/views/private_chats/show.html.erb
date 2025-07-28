@@ -33,19 +33,17 @@
 
 <% if @private_chat.send_active? && @private_chat.received_active? %>
     <%= form_with(model: PrivateChatMessage.new) do |form| %>
-        <div class="container-fluid">
-            <%= form.hidden_field :private_chat_id, value: @private_chat.id %>
-            <div class="row">
-                <div class="col-12">
-                    <%= form.text_area :message_text, placeholder: t('.placeholder.message_text'), class: "form-control" %>
-                </div>
+        <%= form.hidden_field :private_chat_id, value: @private_chat.id %>
+        <div class="row">
+            <div class="col-12">
+                <%= form.text_area :message_text, placeholder: t('.placeholder.message_text'), class: "form-control" %>
             </div>
-            <div class="row mt-2">
-                <div>
-                    <%= form.button nil, class: "btn btn-outline-info" do %>
-                        <%= t('button.send') %>
-                    <% end %>
-                </div>
+        </div>
+        <div class="row mt-2">
+            <div>
+                <%= form.button nil, class: "btn btn-outline-success" do %>
+                    <%= t('button.send') %>
+                <% end %>
             </div>
         </div>
     <% end %>

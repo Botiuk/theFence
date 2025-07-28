@@ -1,7 +1,15 @@
 <div class="col-md-3">
-    <div id="<%= dom_id private_chat %>", class="card text-bg-light mt-2 mb-2">
-        <%= link_to private_chat, class: "text-decoration-none text-reset text-center" do %>
-            <i class="bi bi-person-bounding-box"></i> <%= private_chat.user_send_id == current_user.id ? private_chat.user_received.email.split('@')[0] : private_chat.user_send.email.split('@')[0] %>
-        <% end %>
-    </div>
+    <% if private_chat.send_active? && private_chat.received_active? %>
+        <div id="<%= dom_id private_chat %>", class="card text-bg-success bg-opacity-75 my-1">           
+    <% elsif private_chat.invite_private_chat? && private_chat.user_send_id == current_user.id %>
+        <div id="<%= dom_id private_chat %>", class="card text-bg-info bg-opacity-50 my-1">
+    <% elsif private_chat.invite_private_chat? %>
+        <div id="<%= dom_id private_chat %>", class="card text-bg-primary bg-opacity-75 my-1">
+    <% else %>
+        <div id="<%= dom_id private_chat %>", class="card text-bg-danger bg-opacity-75 my-1">
+    <% end %>        
+            <%= link_to private_chat, class: "text-decoration-none text-reset text-center my-3" do %>
+                <div><i class="bi bi-person-bounding-box"></i> <%= private_chat.user_send_id == current_user.id ? private_chat.user_received.email.split('@')[0] : private_chat.user_send.email.split('@')[0] %></div>
+            <% end %>
+        </div>
 </div>

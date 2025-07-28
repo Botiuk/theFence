@@ -144,7 +144,7 @@ uk:
     index:
       title: "Чати"
     chat_description:
-      banned: "Чат забанено за порушення правил"
+      banned: "Чат забанено"
       banned_in_chat: "Вас забанено в цьому чаті"
     new:
       title: "Створити новий чат"
@@ -163,7 +163,7 @@ uk:
     show:
       placeholder:
         message_text: "Введіть своє повідомлення"
-      banned: "Чат забанено адміністрацією за порушення правил"
+      banned: "Чат забанено за порушення правил"
     search_form:
       placeholder:
         name_search: "Назва чату містить"
@@ -214,7 +214,7 @@ uk:
       private_chat_status:
         invite_not_accepted: "Ваше запрошення до приватної переписки очікує підтвердження"
         invite: "Вас запросили до приватної переписки"
-        other_user_bann: "Співрозмовник вас забанив"
+        other_user_bann: "Співрозмовник вас забанив"      
 
   private_chat_messages:
     private_chat_message:

@@ -1,17 +1,17 @@
 <div class="col-12">
-    <div id="<%= dom_id private_chat_message %>" class="card text-bg-light mt-1 mb-1">
-        <div class="mx-2">
-            <div class="fw-light">
-                <table class="table align-middle table-light table-borderless table-sm m-0 p-0", style="font-size: 12px;">
-                    <tr>
-                        <td class="text-start text-nowrap"><%= private_chat_message.user.email.split('@')[0] %></td>
-                        <td class="text-end"><%= I18n.l(private_chat_message.created_at, format: :short) %> (<%= time_ago_in_words(private_chat_message.created_at) %> <%= t('.ago') %>)</td>
-                    </tr>
-                </table>
-            </div>
-            <div class="mb-1 pb-1">
-                <%= private_chat_message.message_text %>
+    <% if private_chat_message.user_id == private_chat_message.private_chat.user_send_id %>
+        <div id="<%= dom_id private_chat_message %>" class="card text-bg-info bg-opacity-75 my-1">
+    <% else %>
+        <div id="<%= dom_id private_chat_message %>" class="card text-bg-warning bg-opacity-75 ms-3 my-1">
+    <% end %>
+            <div class="mx-2">
+                <div class="fw-light row">
+                    <div class="col text-start text-nowrap"><%= private_chat_message.user.email.split('@')[0] %></div>
+                    <div class="col text-end"><%= I18n.l(private_chat_message.created_at, format: :short) %> (<%= time_ago_in_words(private_chat_message.created_at) %> <%= t('.ago') %>)</div>
+                </div>
+                <div class="mb-1 pb-1">
+                    <%= private_chat_message.message_text %>
+                </div>
             </div>
         </div>
-    </div>
 </div>
