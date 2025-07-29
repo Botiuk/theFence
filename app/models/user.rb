@@ -18,4 +18,8 @@ class User < ApplicationRecord
   has_many :private_chat_messages, dependent: :destroy
 
   enum :role, { user: 0, admin: 1 }, default: :user
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[email role]
+  end
 end

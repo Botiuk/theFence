@@ -1,0 +1,13 @@
+<%= search_form_for @q do |f| %>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <%= f.search_field :user_email_cont, placeholder: t('.placeholder.user_email_search'), class: "form-control text-center" %>
+    </div>
+
+    <div class="col-auto">
+      <%= f.button nil, name: "chat_id", value: @chat.id, class: "btn btn-outline-info" do %>
+        <i class="bi bi-search"></i> <%= t('button.search') %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

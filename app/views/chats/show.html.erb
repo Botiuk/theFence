@@ -11,10 +11,15 @@
                 <%= t('.banned') %>
             <% end %>
         <% elsif current_user.admin? %>
+            <% if @chat_user.present? && @chat.chat_status == 'active' && @chat_banned_user.blank? %>
+                <%= button_to t('button.leave_chat'), @chat_user, method: :delete, data: { turbo_confirm: t('button.leave_chat_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
+            <% elsif @chat.chat_status == 'active' && @chat_banned_user.blank? %>
+                <%= button_to t('button.add.chat_user'), chat_users_path, method: :post, params: { chat_user: {chat_id: @chat.id} }, class: "btn btn-outline-success btn-sm", form: {style: 'display:inline-block;'} %>
+            <% end %>
             <% if @chat.chat_status == 'active' %>
-                <%= button_to t('button.chat_status.banned'), @chat, method: :patch, params: { chat: {chat_status: "banned"} }, data: { turbo_confirm: t('button.change_chat_status_confirm') }, class: "btn btn-danger btn-sm" %>
+                <%= button_to t('button.chat_status.banned'), @chat, method: :patch, params: { chat: {chat_status: "banned"} }, data: { turbo_confirm: t('button.change_chat_status_confirm') }, class: "btn btn-danger btn-sm", form: {style: 'display:inline-block;'} %>
             <% else %>
-                <%= button_to t('button.chat_status.active'), @chat, method: :patch, params: { chat: {chat_status: "active"} }, data: { turbo_confirm: t('button.change_chat_status_confirm') }, class: "btn btn-success btn-sm" %>
+                <%= button_to t('button.chat_status.active'), @chat, method: :patch, params: { chat: {chat_status: "active"} }, data: { turbo_confirm: t('button.change_chat_status_confirm') }, class: "btn btn-success btn-sm", form: {style: 'display:inline-block;'} %>
             <% end %>
         <% else %>
             <%= button_to t('button.leave_chat'), @chat_user, method: :delete, data: { turbo_confirm: t('button.leave_chat_confirm') }, class: "btn btn-outline-danger btn-sm", form: {style: 'display:inline-block;'} %>
@@ -64,7 +69,7 @@
 <% end %>
 
 <% unless @chat.banned? %>
-    <% if @chat_user.present? %>
+    <% if @chat_user.present? && @chat_banned_user.blank? %>
         <%= form_with(model: Message.new) do |form| %>
             <%= form.hidden_field :chat_id, value: @chat.id %>
             <div class="row">

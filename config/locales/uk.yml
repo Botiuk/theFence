@@ -159,7 +159,7 @@ uk:
       chat_status: "Статус чату:"
       placeholder:
         name: "введіть назву чату"
-        description: "введіть опис чату (опис можна залишити пустим)"    
+        description: "введіть опис чату (опис можна залишити пустим)"
     show:
       placeholder:
         message_text: "Введіть своє повідомлення"
@@ -188,6 +188,9 @@ uk:
       instruction: "Ви точно хочете підписатися на цей чат?"
     chat_user:
       banned_in_chat: "Забанений"
+    search_form:
+      placeholder:
+        user_email_search: "Пошта користувача містить"
 
   chat_banned_users:
     index:
@@ -203,6 +206,9 @@ uk:
         why_banned: "Коротко опишіть причину бану"
     new:
       title: "Забанити користувача у чаті"
+    search_form:
+      placeholder:
+        banned_user_email_search: "Пошта забаненого користувача містить"
 
   private_chats:
     index:
@@ -214,7 +220,7 @@ uk:
       private_chat_status:
         invite_not_accepted: "Ваше запрошення до приватної переписки очікує підтвердження"
         invite: "Вас запросили до приватної переписки"
-        other_user_bann: "Співрозмовник вас забанив"      
+        other_user_bann: "Співрозмовник вас забанив"
 
   private_chat_messages:
     private_chat_message:

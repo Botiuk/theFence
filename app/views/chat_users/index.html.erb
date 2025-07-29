@@ -4,7 +4,9 @@
     <div class="col"><h4><%= t('.title') %> "<%= link_to @chat.name, @chat, class: "text-reset" %>"</h4></div>
 </div>
 
-<div class="table-responsive">
+<%= render 'search_form' %>
+
+<div class="table-responsive mt-2">
     <table class="table align-middle table-success table-striped table-bordered border-success-subtle">
         <tr class="text-center">
             <th style="width: 40%;"><%= t('.email') %></th>
@@ -13,6 +15,8 @@
         </tr>
         <% @chat_users.each do |chat_user| %>
             <%= render chat_user %>
-        <% end %>
+        <% end %>        
     </table>
+
+    <%= render 'shared/pagy' %>
 </div>

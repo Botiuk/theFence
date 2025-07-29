@@ -10,8 +10,8 @@ class ChatBannedUsersController < ApplicationController
       chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id,
                                  user_role_in_chat: %w[chat_admin chat_moderator]).last
       if chat_user.present?
-        @chat_banned_users = ChatBannedUser.includes(:banned_user, :who_banned)
-                                           .where(chat_id: @chat.id).order('users.email')
+        @q = ChatBannedUser.includes(:banned_user, :who_banned).where(chat_id: @chat.id).ransack(params[:q])
+        @pagy, @chat_banned_users = pagy(@q.result(distinct: true), limit: 30)
       else
         redirect_to root_path, alert: t('alert.cancan_access_denied')
       end

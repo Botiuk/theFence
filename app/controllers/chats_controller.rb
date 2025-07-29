@@ -20,6 +20,7 @@ class ChatsController < ApplicationController
     @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).last
     @pagy, @messages = pagy(Message.includes(:chat).where(chat_id: @chat.id).order(:created_at), limit: 10)
     @chat_invite = ChatInvite.where(chat_id: @chat.id).last if @chat.invite_type == 'with_invite'
+    @chat_banned_user = ChatBannedUser.where(chat_id: @chat.id, banned_user_id: current_user.id).last
   end
 
   def new

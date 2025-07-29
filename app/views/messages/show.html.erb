@@ -23,6 +23,10 @@
                             <%= t('.this_is_my') %> <i class="bi bi-emoji-sunglasses"></i>
                         <% end %>
                     <% end %>
+                <% else %>
+                    <% if @message.user_id == current_user.id %>
+                        <%= t('.this_is_my') %> <i class="bi bi-emoji-sunglasses"></i>
+                    <% end %>
                 <% end %>
             </div>
             <div class="col text-end"><%= I18n.l(@message.created_at, format: :short) %> (<%= time_ago_in_words(@message.created_at) %> <%= t('.ago') %>)</div>

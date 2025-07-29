@@ -5,9 +5,10 @@ class PrivateChatsController < ApplicationController
   authorize_resource
 
   def index
-    @private_chats = PrivateChat.includes(:user_send, :user_received).where(user_send_id: current_user.id)
-                                .or(PrivateChat.includes(:user_send, :user_received)
-                                               .where(user_received_id: current_user.id)).order('users.email')
+    @pagy, @private_chats = pagy(PrivateChat.includes(:user_send, :user_received).where(user_send_id: current_user.id)
+                                            .or(PrivateChat.includes(:user_send, :user_received)
+                                                          .where(user_received_id: current_user.id))
+                                            .order('users.email'), limit: 32)
   end
 
   def show
