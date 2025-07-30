@@ -13,11 +13,11 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   resources :chats
-  resources :chat_users, only: %i[index new create update destroy]
+  resources :chat_users, except: %i[show edit]
   resources :messages, only: %i[show create destroy]
   resources :chat_invites, only: %i[create update destroy]
   resources :chat_banned_users, only: %i[index new create destroy]
-  resources :private_chats, only: %i[index show create update]
+  resources :private_chats, except: %i[new edit]
   resources :private_chat_messages, only: :create
   # Defines the root path route ("/")
   root 'main#index'

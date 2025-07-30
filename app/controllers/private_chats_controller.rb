@@ -1,14 +1,16 @@
 # frozen_string_literal: true
 
 class PrivateChatsController < ApplicationController
-  before_action :set_private_chat, only: %i[update show]
+  before_action :set_private_chat, only: %i[update show destroy]
   authorize_resource
 
   def index
-    @pagy, @private_chats = pagy(PrivateChat.includes(:user_send, :user_received).where(user_send_id: current_user.id)
-                                            .or(PrivateChat.includes(:user_send, :user_received)
-                                                          .where(user_received_id: current_user.id))
-                                            .order('users.email'), limit: 32)
+    @q = PrivateChat.includes(:user_send, :user_received).where(user_send_id: current_user.id)
+                    .or(PrivateChat.includes(:user_send, :user_received)
+                                  .where(user_received_id: current_user.id))
+                    .order(:received_user_status, :send_user_status)
+                    .ransack(params[:q])
+    @pagy, @private_chats = pagy(@q.result(distinct: true), limit: 32)
   end
 
   def show
@@ -34,6 +36,13 @@ class PrivateChatsController < ApplicationController
     return unless @private_chat.update(private_chat_params)
 
     redirect_to private_chat_path(@private_chat), notice: t('notice.update.private_chat')
+  end
+
+  def destroy
+    return unless @private_chat.invite_private_chat? && @private_chat.user_send_id == current_user.id
+
+    @private_chat.destroy
+    redirect_to private_chats_path, notice: t('notice.destroy.private_chat')
   end
 
   private

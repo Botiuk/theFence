@@ -27,6 +27,7 @@ uk:
     delete_confirm: "Точно видалити?"
     delete_confirm_dependent: "Точно видалити? Буде видалено все, що пов'язано."
     update_invite: "Оновити інвайт"
+    cancel: "Скасувати"
     add:
       chat: "+ чат"
       chat_user: "Підписатися"
@@ -56,6 +57,8 @@ uk:
       confirm_invite: "Прийняти запрошення на приватну переписку"
       confirm_bann: "Точно заблокувати приватну переписку з користувачем"
       confirm_unbann: "Точно розблокувати приватну переписку з користувачем"
+      cancel: "Скасувати"
+      cancel_invite_confirm: "Точно скасувати запрошення до приватної переписки?"
 
   forms:
     messages:
@@ -122,6 +125,7 @@ uk:
       message: "Ви видалили повідомлення"
       chat_invite: "Код-запрошення для чату видалено"
       chat_banned_user: "Користувача розбанено"
+      private_chat: "Ваше запрошення до приватної переписки скасовано"
     chat_user_exist: "Ви уже підписані на цей канал"
 
   alert:
@@ -221,6 +225,9 @@ uk:
         invite_not_accepted: "Ваше запрошення до приватної переписки очікує підтвердження"
         invite: "Вас запросили до приватної переписки"
         other_user_bann: "Співрозмовник вас забанив"
+    search_form:
+      placeholder:
+        user_email_search: "Нік користувача містить"
 
   private_chat_messages:
     private_chat_message:

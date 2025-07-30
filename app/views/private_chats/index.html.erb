@@ -2,8 +2,10 @@
     <div class="col"><h4><%= t('.title') %></h4></div>
 </div>
 
+<%= render 'search_form' %>
+
 <% if @private_chats.present? %>
-    <div class="row">
+    <div class="row mt-2">
         <% @private_chats.each do |private_chat| %>
             <%= render private_chat %>
         <% end %>

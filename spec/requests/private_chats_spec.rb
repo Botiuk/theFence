@@ -16,6 +16,13 @@ RSpec.describe 'PrivateChats' do
       expect(response).to redirect_to(new_user_session_path)
       expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
     end
+
+    it 'cannot DELETE destroy' do
+      private_chat = create(:private_chat)
+      delete private_chat_path(private_chat)
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
+    end
   end
 
   describe 'registered user management' do
@@ -80,6 +87,35 @@ RSpec.describe 'PrivateChats' do
       expect(private_chat.received_user_status).to eq('invite_private_chat')
       put private_chat_path(private_chat), params: { private_chat: { received_user_status: 'received_active' } }
       expect(private_chat.reload.received_user_status).to eq('invite_private_chat')
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
+    end
+
+    it 'can DELETE destroy private_chat in wich he is user_send and invite not acepted' do
+      private_chat = create(:private_chat, user_send_id: test_user.id)
+      delete private_chat_path(private_chat)
+      expect(response).to redirect_to(private_chats_url)
+      expect(flash[:notice]).to include(I18n.t('notice.destroy.private_chat'))
+    end
+
+    it 'cannot DELETE destroy to private_chat in wich he is user_received and invite not acepted' do
+      private_chat = create(:private_chat, user_received_id: test_user.id)
+      delete private_chat_path(private_chat)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
+    end
+
+    it 'cannot DELETE destroy not his private_chat' do
+      private_chat = create(:private_chat)
+      delete private_chat_path(private_chat)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
+    end
+
+    it 'cannot DELETE destroy private_chat in wich he is user_send and invite acepted' do
+      private_chat = create(:private_chat, user_received_id: test_user.id,
+                                           received_user_status: %w[received_active send_block].sample)
+      delete private_chat_path(private_chat)
       expect(response).to redirect_to(root_path)
       expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end

@@ -10,4 +10,12 @@ class PrivateChat < ApplicationRecord
        default: :invite_private_chat
 
   validates_with PrivateChatValidator
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[user_received_id user_send_id]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[private_chat_messages user_received user_send]
+  end
 end

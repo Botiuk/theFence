@@ -48,6 +48,9 @@ class Ability
     can %i[read create update], PrivateChat do |private_chat|
       private_chat.user_send_id == user.id || private_chat.user_received_id == user.id
     end
+    can :destroy, PrivateChat do |private_chat|
+      private_chat.user_send_id == user.id && private_chat.invite_private_chat?
+    end
     can :create, PrivateChatMessage
 
     return unless user.admin?
