@@ -8,13 +8,13 @@ class Ability
 
     return if user.blank?
 
-    can %i[index create], Chat
+    can %i[index create my_chats], Chat
     can %i[update destroy], Chat do |chat|
-      chat.chat_status == 'active' && ChatUser.where(chat_id: chat.id, user_role_in_chat: 'chat_admin')
-                                              .pluck(:user_id).include?(user.id)
+      chat.active? && ChatUser.where(chat_id: chat.id, user_role_in_chat: 'chat_admin')
+                              .pluck(:user_id).include?(user.id)
     end
     can :show, Chat do |chat|
-      chat.chat_status == 'active' && ChatUser.where(chat_id: chat.id).pluck(:user_id).include?(user.id)
+      chat.active? && ChatUser.where(chat_id: chat.id).pluck(:user_id).include?(user.id)
     end
     cannot :show, Chat do |chat|
       ChatBannedUser.where(chat_id: chat.id).pluck(:banned_user_id).include?(user.id)
@@ -55,6 +55,6 @@ class Ability
 
     return unless user.admin?
 
-    can %i[read update], Chat
+    can %i[read update], Chat, &:public_chat?
   end
 end

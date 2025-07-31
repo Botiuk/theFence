@@ -1,0 +1,28 @@
+<div class="row mb-2">
+    <div class="col">
+        <h4>
+        <% if params[:filter] == 'admin' %>
+            <%= t('.admin_chats_title') %>
+        <% elsif params[:filter] == 'moderator' %>
+            <%= t('.moderator_chats_title') %>
+        <% elsif params[:filter] == 'user' %>
+            <%= t('.user_chats_title') %>
+        <% end %>
+        </h4>
+    </div>
+    <div class="col text-end">
+        <%= link_to t('button.add.chat'), new_chat_path, :method => :post, class: "btn btn-outline-secondary" %>
+    </div>
+</div>
+
+<% if @chats.present? %>
+    <div class="row mt-2">
+        <% @chats.each do |chat| %>
+            <%= render chat %>
+        <% end %>
+    </div>
+
+    <%= render 'shared/pagy' %>
+<% else %>
+    <%= t('.my_chats_empty') %>
+<% end %>

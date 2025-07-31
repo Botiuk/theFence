@@ -14,6 +14,10 @@ uk:
     logout: "Вийти"
     edit_profile: "Редагувати профіль"
     chats: "Чати"
+    my_chats: "Мої чати"
+    admin_chats: "Адміністратор чатів"
+    moderator_chats: "Модератор чатів"
+    user_chats: "Підписник чатів"
     private_chats: "Приватні переписки"
 
   button:
@@ -140,9 +144,7 @@ uk:
       login_welcom_html: "Щоб отримати доступ до чатів, будь ласка %{signup_link} або %{login_link} у існуючий профіль."
       signup_link: "зареєструйтесь"
       login_link: "ввійдіть"
-      admin_chats: "Адміністратор чатів:"
-      moderator_chats: "Модератор чатів:"
-      user_chats: "Підписник чатів:"
+      about_the_fence_html: "Тут буде опис ресурсу, коли допишу весь функціонал :-)"      
 
   chats:
     index:
@@ -171,6 +173,11 @@ uk:
     search_form:
       placeholder:
         name_search: "Назва чату містить"
+    my_chats:
+      admin_chats_title: "Адміністратор чатів"
+      moderator_chats_title: "Модератор чатів"
+      user_chats_title: "Підписник чатів"
+      my_chats_empty: "Поки немає таких Ваших чатів"
 
   messages:
     message:
@@ -188,6 +195,7 @@ uk:
       change_role: "Змінити роль"
     new:
       title: "Підписка на чат"
+      chat_description: "Опис чату"
     form:
       instruction: "Ви точно хочете підписатися на цей чат?"
     chat_user:

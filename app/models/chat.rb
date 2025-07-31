@@ -12,8 +12,9 @@ class Chat < ApplicationRecord
   enum :chat_status, { active: 0, banned: 1 }, default: :active
 
   validates :name, presence: true, uniqueness: { case_sensitive: false }
-
   validates_with ChatValidator
+
+  scope :chats_ordered, -> { order(:invite_type, :message_type, :chat_status, :name) }
 
   def self.ransackable_attributes(_auth_object = nil)
     %w[name description]

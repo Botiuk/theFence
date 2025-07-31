@@ -36,6 +36,24 @@ RSpec.describe 'Chats' do
       expect(response).to redirect_to(new_user_session_path)
       expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
     end
+
+    it 'cannot GET my_chats with correct filter params' do
+      get my_chats_path(filter: %w[admin moderator user].sample)
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
+    end
+
+    it 'cannot GET my_chats with incorrect filter params' do
+      get my_chats_path(filter: 'dog')
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
+    end
+
+    it 'cannot GET my_chats without filter params' do
+      get my_chats_path
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
+    end
   end
 
   describe 'registered user management' do
@@ -146,6 +164,21 @@ RSpec.describe 'Chats' do
       expect(response).to redirect_to(root_path)
       expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
+
+    it 'can GET my_chats with correct filter params' do
+      get my_chats_path(filter: %w[admin moderator user].sample)
+      expect(response).to be_successful
+    end
+
+    it 'cannot GET my_chats with incorrect filter params' do
+      get my_chats_path(filter: 'dog')
+      expect(response).to redirect_to(chats_url)
+    end
+
+    it 'cannot GET my_chats without filter params' do
+      get my_chats_path
+      expect(response).to redirect_to(chats_url)
+    end
   end
 
   describe 'user-admin management' do
@@ -160,19 +193,33 @@ RSpec.describe 'Chats' do
       expect(response).to be_successful
     end
 
-    it 'can GET show any chat' do
+    it 'can GET show chat which public and his not subscribed' do
       chat = create(:chat)
       get chat_path(chat)
       expect(response).to be_successful
     end
 
-    it 'can GET edit any chat' do
+    it 'cannot GET show chat which private' do
+      chat = create(:chat, chat_type: 'private_chat', invite_type: 'with_invite')
+      get chat_path(chat)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
+    end
+
+    it 'can GET edit any chat which public and his not subscribed' do
       chat = create(:chat)
       get edit_chat_path(chat)
       expect(response).to be_successful
     end
 
-    it 'can PUT update any chat' do
+    it 'cannot GET edit chat which private' do
+      chat = create(:chat, chat_type: 'private_chat', invite_type: 'with_invite')
+      get edit_chat_path(chat)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
+    end
+
+    it 'can PUT update any chat which public and his not subscribed' do
       chat = create(:chat, name: 'My_cats')
       put chat_path(chat), params: { chat: { name: 'My_dogs' } }
       expect(chat.reload.name).to eq('My_dogs')
@@ -180,7 +227,7 @@ RSpec.describe 'Chats' do
       expect(flash[:notice]).to include(I18n.t('notice.update.chat'))
     end
 
-    it 'cannot DELETE destroy any chat' do
+    it 'cannot DELETE destroy not his chat' do
       chat = create(:chat)
       delete chat_path(chat)
       expect(response).to redirect_to(root_path)

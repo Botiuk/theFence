@@ -1,3 +1,7 @@
 <h4><%= t('.title') %> "<%= @chat.name %>"</h4>
 
+<% if @chat.description.present? %>
+    <div><%= t('.chat_description') %>: <%= @chat.description %></div>
+<% end %>
+
 <%= render "form", chat_user: @chat_user %>
