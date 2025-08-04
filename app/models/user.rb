@@ -24,7 +24,6 @@ class User < ApplicationRecord
   end
 
   def self.ransackable_associations(_auth_object = nil)
-    %w[banned_user_chat_banned_users chat_users messages private_chat_messages
-       user_received_private_messages user_send_private_messages who_banned_chat_banned_users]
+    %w[banned_user_chat_banned_users chat_users who_banned_chat_banned_users]
   end
 end

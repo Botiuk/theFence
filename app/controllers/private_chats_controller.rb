@@ -5,12 +5,11 @@ class PrivateChatsController < ApplicationController
   authorize_resource
 
   def index
-    @q = PrivateChat.includes(:user_send, :user_received).where(user_send_id: current_user.id)
-                    .or(PrivateChat.includes(:user_send, :user_received)
-                                  .where(user_received_id: current_user.id))
-                    .order(:received_user_status, :send_user_status)
-                    .ransack(params[:q])
-    @pagy, @private_chats = pagy(@q.result(distinct: true), limit: 32)
+    if params[:search].present?
+      @pagy, @private_chats = pagy(PrivateChat.search(params[:search], current_user.id), limit: 32)
+    else
+      @pagy, @private_chats = pagy(PrivateChat.all_user_private_chat(current_user.id), limit: 32)
+    end
   end
 
   def show
@@ -52,6 +51,6 @@ class PrivateChatsController < ApplicationController
   end
 
   def private_chat_params
-    params.expect(private_chat: %i[user_send_id user_received_id send_user_status received_user_status])
+    params.expect(private_chat: %i[user_send_id user_received_id send_user_status received_user_status search])
   end
 end

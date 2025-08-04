@@ -1,13 +1,10 @@
-<%= search_form_for @q do |f| %>
-  <div class="row g-3">
+<%= form_tag(private_chats_path, :method => "get", class: "row g-3") do %>
     <div class="col-md-4">
-      <%= f.search_field :user_send_email_or_user_received_email_cont, placeholder: t('.placeholder.user_email_search'), class: "form-control text-center" %>
+      <%= text_field_tag(:search, params[:search], placeholder: t('.placeholder.user_email_search'), class: "form-control text-center")  %>
     </div>
-
     <div class="col-auto">
-      <%= f.button nil, class: "btn btn-outline-info" do %>
+      <%= button_tag(type: "submit", name: nil, class: "btn btn-outline-info") do %>
         <i class="bi bi-search"></i> <%= t('button.search') %>
       <% end %>
     </div>
-  </div>
 <% end %>

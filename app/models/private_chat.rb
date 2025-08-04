@@ -11,11 +11,19 @@ class PrivateChat < ApplicationRecord
 
   validates_with PrivateChatValidator
 
-  def self.ransackable_attributes(_auth_object = nil)
-    %w[user_received_id user_send_id]
+  scope :private_chats_ordered, -> { order(:received_user_status, :send_user_status) }
+
+  def self.search(search, user_id)
+    user_ids = User.where('lower(email) LIKE lower(?)', "%#{search}%").where.not(id: user_id).ids
+    PrivateChat.includes(:user_send, :user_received).where(user_send_id: user_id, user_received: user_ids)
+               .or(PrivateChat.includes(:user_send, :user_received)
+                              .where(user_send_id: user_ids, user_received_id: user_id))
+               .private_chats_ordered
   end
 
-  def self.ransackable_associations(_auth_object = nil)
-    %w[private_chat_messages user_received user_send]
+  def self.all_user_private_chat(user_id)
+    PrivateChat.includes(:user_send, :user_received).where(user_send_id: user_id)
+               .or(PrivateChat.includes(:user_send, :user_received)
+                               .where(user_received_id: user_id)).private_chats_ordered
   end
 end
