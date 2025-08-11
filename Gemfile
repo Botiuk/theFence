@@ -37,7 +37,7 @@ gem 'bootsnap', '1.18.6', require: false
 gem 'kamal', '2.7.0', require: false
 
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
-gem 'thruster', '0.1.14', require: false
+gem 'thruster', '0.1.15', require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
@@ -78,9 +78,9 @@ group :development do
   gem 'brakeman', '7.1.0', require: false
 
   # RuboCop is a Ruby code style checking and code formatting tool.
-  gem 'rubocop', '1.79.1', require: false
+  gem 'rubocop', '1.79.2', require: false
   # Automatic Rails code style checking tool.
-  gem 'rubocop-rails', '2.32.0', require: false
+  gem 'rubocop-rails', '2.33.0', require: false
   # A collection of RuboCop cops to check for performance optimizations in Ruby code.
   gem 'rubocop-performance', '1.25.0', require: false
   # Code style checking for RSpec files

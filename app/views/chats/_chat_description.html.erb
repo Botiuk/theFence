@@ -39,7 +39,7 @@
                         <% if (cannot? :show, chat ) && chat.active? && chat.free? %>
                             <% if @user_banned_in_chats.include?(chat.id) %>
                                 <b class="text-wrap fw-semibold text-warning-emphasis"><%= t('.banned_in_chat') %></b>
-                            <% else %>
+                            <% elsif user_signed_in? %>
                                 <%= button_to t('button.add.chat_user'), chat_users_path, method: :post, params: { chat_user: {chat_id: chat.id} }, class: "btn btn-light btn-sm" %>
                             <% end %>
                         <% end %>

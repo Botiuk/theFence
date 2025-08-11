@@ -1,24 +1,13 @@
-# README
+# theFence
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+The online platform "theFence" gives the possibility to communicate with other people in thematic chat rooms. 
 
-Things you may want to cover:
+Built with: Rails 8.0.2, Ruby 3.4.1, postgres, bun, Tailwind, devise, cancancan, pagy, ransack.
 
-* Ruby version
+Test with: RSpec, factory_bot_rails and faker.
 
-* System dependencies
+Code style checking: RuboCop and his special cops.
 
-* Configuration
+My native language is Ukrainian and this is a single language on app. But all interface text was made with I18n and easy to change with translating locale file.
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+In joke phraseology, fence - a place where anyone can write anything, but this does not mean it is true, and you must believe it. In addition, a low fence is a great place to sit with friends and chat. That's why this platform of online chat rooms was named "theFence".
