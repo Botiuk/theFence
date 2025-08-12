@@ -58,12 +58,15 @@ gem 'pagy', '9.3.5'
 # Advanced searching
 gem 'ransack', '4.3.0'
 
+# Operational controls for Active Job
+gem 'mission_control-jobs', '1.1.0'
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem 'debug', '1.11.0', platforms: %i[mri windows], require: 'debug/prelude'
 
   # Testing framework
-  gem 'rspec-rails', '8.0.1'
+  gem 'rspec-rails', '8.0.2'
   # Fixtures replacement with a straightforward definition syntax
   gem 'factory_bot_rails', '6.5.0'
   # Library for generating fake data
@@ -80,7 +83,7 @@ group :development do
   # RuboCop is a Ruby code style checking and code formatting tool.
   gem 'rubocop', '1.79.2', require: false
   # Automatic Rails code style checking tool.
-  gem 'rubocop-rails', '2.33.0', require: false
+  gem 'rubocop-rails', '2.33.1', require: false
   # A collection of RuboCop cops to check for performance optimizations in Ruby code.
   gem 'rubocop-performance', '1.25.0', require: false
   # Code style checking for RSpec files

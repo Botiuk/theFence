@@ -24,4 +24,8 @@ Rails.application.routes.draw do
   resources :deleted_chats, only: %i[create destroy]
   # Defines the root path route ("/")
   root 'main#index'
+
+  authenticated :user do
+    mount MissionControl::Jobs::Engine, at: '/jobs'
+  end
 end

@@ -8,3 +8,15 @@
 #     command: "SoftDeletedRecord.due.delete_all"
 #     priority: 2
 #     schedule: at 5am every day
+
+development:
+  periodic_cleanup:
+    class: DeletedChatJob
+    queue: background
+    schedule: every day at midnight
+
+production:
+  periodic_cleanup:
+    class: DeletedChatJob
+    queue: background
+    schedule: every day at midnight
