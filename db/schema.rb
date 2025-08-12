@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_22_070407) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_11_095850) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,6 +56,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_22_070407) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index "lower((name)::text)", name: "index_chats_on_lower_name", unique: true
+  end
+
+  create_table "deleted_chats", force: :cascade do |t|
+    t.bigint "chat_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_id"], name: "index_deleted_chats_on_chat_id", unique: true
   end
 
   create_table "messages", force: :cascade do |t|
@@ -108,6 +115,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_22_070407) do
   add_foreign_key "chat_invites", "chats"
   add_foreign_key "chat_users", "chats"
   add_foreign_key "chat_users", "users"
+  add_foreign_key "deleted_chats", "chats"
   add_foreign_key "messages", "chats"
   add_foreign_key "messages", "users"
   add_foreign_key "private_chat_messages", "private_chats"
