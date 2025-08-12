@@ -1,17 +1,17 @@
 # frozen_string_literal: true
 
 class ChatsController < ApplicationController
-  before_action :set_chat, only: %i[edit update show destroy]
+  before_action :set_chat, only: %i[edit update show]
   after_action :cheking_chat_invite, only: %i[create update]
   authorize_resource
 
   def index
     chat_user_chat_ids = ChatUser.where(user_id: current_user.id).pluck(:chat_id)
     @q = if current_user.admin?
-           Chat.includes(:chat_users).where(chat_type: 'public_chat').where.not(id: chat_user_chat_ids)
+           Chat.includes(:chat_users, :deleted_chat).where(chat_type: 'public_chat').where.not(id: chat_user_chat_ids)
                .chats_ordered.ransack(params[:q])
          else
-           Chat.includes(:chat_users).where(chat_type: 'public_chat', chat_status: 'active')
+           Chat.includes(:chat_users, :deleted_chat).where(chat_type: 'public_chat', chat_status: 'active')
                .where.not(id: chat_user_chat_ids).chats_ordered.ransack(params[:q])
          end
     @pagy, @chats = pagy(@q.result(distinct: true), limit: 30)
@@ -49,11 +49,6 @@ class ChatsController < ApplicationController
     end
   end
 
-  def destroy
-    @chat.destroy
-    redirect_to chats_path, notice: t('notice.destroy.chat')
-  end
-
   def my_chats
     if params[:filter].present? && %w[admin moderator user].include?(params[:filter])
       filter_my_chats('chat_admin') if params[:filter] == 'admin'
@@ -79,7 +74,7 @@ class ChatsController < ApplicationController
   end
 
   def filter_my_chats(user_role)
-    @pagy, @chats = pagy(Chat.includes(:chat_users)
+    @pagy, @chats = pagy(Chat.includes(:chat_users, :deleted_chat)
                              .where(chat_users: { user_id: current_user.id, user_role_in_chat: user_role })
                              .chats_ordered, limit: 30)
   end

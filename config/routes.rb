@@ -14,13 +14,14 @@ Rails.application.routes.draw do
 
   get 'my_chats', to: 'chats#my_chats'
 
-  resources :chats
+  resources :chats, except: :destroy
   resources :chat_users, except: %i[show edit]
   resources :messages, only: %i[show create destroy]
   resources :chat_invites, only: %i[create update destroy]
   resources :chat_banned_users, only: %i[index new create destroy]
   resources :private_chats, except: %i[new edit]
   resources :private_chat_messages, only: :create
+  resources :deleted_chats, only: %i[create destroy]
   # Defines the root path route ("/")
   root 'main#index'
 end

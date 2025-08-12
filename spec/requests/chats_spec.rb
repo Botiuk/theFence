@@ -30,13 +30,6 @@ RSpec.describe 'Chats' do
       expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
     end
 
-    it 'cannot DELETE destroy' do
-      chat = create(:chat)
-      delete chat_path(chat)
-      expect(response).to redirect_to(new_user_session_path)
-      expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
-    end
-
     it 'cannot GET my_chats with correct filter params' do
       get my_chats_path(filter: %w[admin moderator user].sample)
       expect(response).to redirect_to(new_user_session_path)
@@ -142,29 +135,6 @@ RSpec.describe 'Chats' do
       expect(flash[:notice]).to include(I18n.t('notice.update.chat'))
     end
 
-    it 'can DELETE destroy his chat' do
-      chat = create(:chat)
-      create(:chat_user, chat_id: chat.id, user_id: test_user.id, user_role_in_chat: 'chat_admin')
-      delete chat_path(chat)
-      expect(response).to redirect_to(chats_url)
-      expect(flash[:notice]).to include(I18n.t('notice.destroy.chat'))
-    end
-
-    it 'cannot DELETE destroy his chat if chat banned' do
-      chat = create(:chat, chat_status: 'banned')
-      create(:chat_user, chat_id: chat.id, user_id: test_user.id, user_role_in_chat: 'chat_admin')
-      delete chat_path(chat)
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
-    end
-
-    it 'cannot DELETE destroy alien chat' do
-      chat = create(:chat)
-      delete chat_path(chat)
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
-    end
-
     it 'can GET my_chats with correct filter params' do
       get my_chats_path(filter: %w[admin moderator user].sample)
       expect(response).to be_successful
@@ -225,13 +195,6 @@ RSpec.describe 'Chats' do
       expect(chat.reload.name).to eq('My_dogs')
       expect(response).to redirect_to(chat_url(chat))
       expect(flash[:notice]).to include(I18n.t('notice.update.chat'))
-    end
-
-    it 'cannot DELETE destroy not his chat' do
-      chat = create(:chat)
-      delete chat_path(chat)
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
   end
 end

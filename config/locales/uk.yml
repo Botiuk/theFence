@@ -8,6 +8,7 @@ uk:
       default: "%a %d.%m.%Y, %H:%M"
       long: "%H:%M, %e.%m.%Y"
       short: "%e %b, %H:%M"
+      only_date_short: "%e %B"
 
   navigation:
     login: "Ввійти"
@@ -38,7 +39,7 @@ uk:
       chat_banned_user: "Забанити користувача"
       private_chat: "Написати в приват"
     delete_chat: "Видалити чат"
-    delete_chat_confirm: "Точно повністтю видалити цей чат?"
+    delete_chat_confirm: "Точно видалити цей чат? Його можна відновити протягом 30 днів."
     change_chat_invite_confirm: "Точно оновити код запрошення?"
     leave_chat: "Відписатися"
     leave_chat_confirm: "Точно відписатися від чату?"
@@ -63,6 +64,8 @@ uk:
       confirm_unbann: "Точно розблокувати приватну переписку з користувачем"
       cancel: "Скасувати"
       cancel_invite_confirm: "Точно скасувати запрошення до приватної переписки?"
+    cancel_deleted: "Скасувати видалення"
+    cancel_deleted_chat_confirm: "Тосно скасувати видалення чату?"
 
   forms:
     messages:
@@ -93,6 +96,7 @@ uk:
         chat_statuses:
           active: "Активний"
           banned: "Забанений"
+          archived: "В процесі видалення"
       chat_user:
         user_role_in_chat: "Роль користувача на чаті"
         user_role_in_chats:
@@ -118,18 +122,19 @@ uk:
       chat_invite: "Код-запрошення для чату створено"
       chat_banned_user: "Користувача забанено"
       private_chat: "Ви почали приватну переписку"
+      deleted_chat: "Чат готується до повного видалення. Ви можете скасувати цю операцію протягом 30 днів"
     update:
       chat: "Чат успішно оновлено"
       chat_user: "Ви змінили роль підписника на чаті"
       chat_invite: "Код-запрошення для чату оновлено"
       private_chat: "Статус приватної переписки успішно оновлено"
     destroy:
-      chat: "Чат успішно видалено"
       chat_user: "Ви відписались з чату"
       message: "Ви видалили повідомлення"
       chat_invite: "Код-запрошення для чату видалено"
       chat_banned_user: "Користувача розбанено"
       private_chat: "Ваше запрошення до приватної переписки скасовано"
+      deleted_chat: "Видалення чату скасовано"
     chat_user_exist: "Ви уже підписані на цей канал"
 
   alert:
@@ -152,6 +157,7 @@ uk:
     chat_description:
       banned: "Чат забанено"
       banned_in_chat: "Вас забанено в цьому чаті"
+      archived: "Чат буде повністтю видалено"
     new:
       title: "Створити новий чат"
     edit:
@@ -170,6 +176,7 @@ uk:
       placeholder:
         message_text: "Введіть своє повідомлення"
       banned: "Чат забанено за порушення правил"
+      archived: "Чат буде повністтю видалено"
     search_form:
       placeholder:
         name_search: "Назва чату містить"

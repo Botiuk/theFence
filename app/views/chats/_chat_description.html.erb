@@ -1,4 +1,4 @@
-<% if chat.banned? %>
+<% if chat.banned? || chat.archived? %>
     <div class="card text-bg-danger my-1">
 <% else %>
     <% if chat.public_chat? %>
@@ -43,8 +43,17 @@
                                 <%= button_to t('button.add.chat_user'), chat_users_path, method: :post, params: { chat_user: {chat_id: chat.id} }, class: "btn btn-light btn-sm" %>
                             <% end %>
                         <% end %>
+                        <% if chat.archived? && (can? :destroy, chat.deleted_chat) %>
+                            <%= button_to t('button.cancel_deleted'), chat.deleted_chat, method: :delete, data: { turbo_confirm: t('button.cancel_deleted_chat_confirm') }, class: "btn btn-outline-light btn-sm", form: {style: 'display:inline-block;'} %>
+                        <% end %>
+                    </div>
+                </div>
+                <div class="fw-light row">
+                    <div class="col text-start text-nowrap">
                         <% if chat.banned? %>
                             <b class="text-wrap fw-semibold"><%= t('.banned') %></b>
+                        <% elsif chat.archived? %>
+                            <b class="text-wrap fw-semibold"><%= t('.archived') %> <%= I18n.l((chat.deleted_chat.created_at + 30.days), format: :only_date_short) %></b>
                         <% end %>
                     </div>
                 </div>

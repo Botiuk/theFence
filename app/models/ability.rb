@@ -9,7 +9,7 @@ class Ability
     return if user.blank?
 
     can %i[index create my_chats], Chat
-    can %i[update destroy], Chat do |chat|
+    can :update, Chat do |chat|
       chat.active? && ChatUser.where(chat_id: chat.id, user_role_in_chat: 'chat_admin')
                               .pluck(:user_id).include?(user.id)
     end
@@ -52,7 +52,10 @@ class Ability
       private_chat.user_send_id == user.id && private_chat.invite_private_chat?
     end
     can :create, PrivateChatMessage
-
+    can %i[create destroy], DeletedChat do |deleted_chat|
+      ChatUser.where(chat_id: deleted_chat.chat_id, user_role_in_chat: 'chat_admin').pluck(:user_id)
+              .include?(user.id)
+    end
     return unless user.admin?
 
     can %i[read update], Chat, &:public_chat?
