@@ -53,7 +53,7 @@ gem 'devise-i18n', '1.14.0'
 gem 'cancancan', '3.6.1'
 
 # Agnostic pagination in plain ruby
-gem 'pagy', '9.3.5'
+gem 'pagy', '9.4.0'
 
 # Advanced searching
 gem 'ransack', '4.3.0'
