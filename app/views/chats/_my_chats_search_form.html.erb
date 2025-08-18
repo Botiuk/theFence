@@ -1,0 +1,10 @@
+<%= form_tag(my_chats_path, :method => "get", class: "row g-3") do %>
+    <div class="col-md-4">
+      <%= text_field_tag(:search, params[:search], placeholder: t('.placeholder.chat_name_search'), class: "form-control text-center")  %>
+    </div>
+    <div class="col-auto">
+      <%= button_tag(type: "submit", name: "filter", value: params[:filter], class: "btn btn-outline-info") do %>
+        <i class="bi bi-search"></i> <%= t('button.search') %>
+      <% end %>
+    </div>
+<% end %>

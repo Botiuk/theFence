@@ -51,9 +51,9 @@ class ChatsController < ApplicationController
 
   def my_chats
     if params[:filter].present? && %w[admin moderator user].include?(params[:filter])
-      filter_my_chats('chat_admin') if params[:filter] == 'admin'
-      filter_my_chats('chat_moderator') if params[:filter] == 'moderator'
-      filter_my_chats('chat_user') if params[:filter] == 'user'
+      filter_my_chats('chat_admin', params[:search]) if params[:filter] == 'admin'
+      filter_my_chats('chat_moderator', params[:search]) if params[:filter] == 'moderator'
+      filter_my_chats('chat_user', params[:search]) if params[:filter] == 'user'
       @user_banned_in_chats = ChatBannedUser.where(banned_user_id: current_user.id).pluck(:chat_id)
     else
       redirect_to chats_path
@@ -73,10 +73,12 @@ class ChatsController < ApplicationController
     end
   end
 
-  def filter_my_chats(user_role)
-    @pagy, @chats = pagy(Chat.includes(:chat_users, :deleted_chat)
-                             .where(chat_users: { user_id: current_user.id, user_role_in_chat: user_role })
-                             .chats_ordered, limit: 30)
+  def filter_my_chats(user_role, search)
+    if search.present?
+      @pagy, @chats = pagy(Chat.filter_chats_search(current_user.id, user_role, search), limit: 30)
+    else
+      @pagy, @chats = pagy(Chat.filter_chats(current_user.id, user_role), limit: 30)
+    end
   end
 
   def set_chat
@@ -84,6 +86,6 @@ class ChatsController < ApplicationController
   end
 
   def chat_params
-    params.expect(chat: %i[name description chat_type invite_type message_type chat_status])
+    params.expect(chat: %i[name description chat_type invite_type message_type chat_status filter search])
   end
 end

@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem 'rails', '8.0.2'
+gem 'rails', '8.0.2.1'
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem 'propshaft', '1.2.1'
 # Use postgresql as the database for Active Record
@@ -26,7 +26,7 @@ gem 'bcrypt', '3.1.20'
 gem 'tzinfo-data', '1.2024.2', platforms: %i[windows jruby]
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
-gem 'solid_cable', '3.0.11'
+gem 'solid_cable', '3.0.12'
 gem 'solid_cache', '1.0.7'
 gem 'solid_queue', '1.2.1'
 
@@ -43,7 +43,7 @@ gem 'thruster', '0.1.15', require: false
 # gem "image_processing", "~> 1.2"
 
 # A set of common locale data and translations to internationalize and/or localize your Rails applications
-gem 'rails-i18n', '8.0.1'
+gem 'rails-i18n', '8.0.2'
 
 # Flexible authentication solution for Rails with Warden
 gem 'devise', '4.9.4'
@@ -53,7 +53,7 @@ gem 'devise-i18n', '1.14.0'
 gem 'cancancan', '3.6.1'
 
 # Agnostic pagination in plain ruby
-gem 'pagy', '9.3.5'
+gem 'pagy', '9.4.0'
 
 # Advanced searching
 gem 'ransack', '4.3.0'
@@ -83,7 +83,7 @@ group :development do
   # RuboCop is a Ruby code style checking and code formatting tool.
   gem 'rubocop', '1.79.2', require: false
   # Automatic Rails code style checking tool.
-  gem 'rubocop-rails', '2.33.1', require: false
+  gem 'rubocop-rails', '2.33.3', require: false
   # A collection of RuboCop cops to check for performance optimizations in Ruby code.
   gem 'rubocop-performance', '1.25.0', require: false
   # Code style checking for RSpec files

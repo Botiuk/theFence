@@ -2,7 +2,7 @@
 
 The online platform "theFence" gives the possibility to communicate with other people in thematic chat rooms. 
 
-Built with: Rails 8.0.2, Ruby 3.4.1, postgres, bun, Tailwind, devise, cancancan, pagy, ransack.
+Built with: Rails 8.0.2.1, Ruby 3.4.1, postgres, bun, Tailwind, devise, cancancan, pagy, ransack.
 
 Test with: RSpec, factory_bot_rails and faker.
 

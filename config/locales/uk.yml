@@ -149,7 +149,7 @@ uk:
       login_welcom_html: "Щоб отримати доступ до чатів, будь ласка %{signup_link} або %{login_link} у існуючий профіль."
       signup_link: "зареєструйтесь"
       login_link: "ввійдіть"
-      about_the_fence_html: "<p>Тепер ви можете додаватися до існуючих чатів, створювати власні, вести приватну переписку з іншими користувачами.</p>"      
+      about_the_fence_html: "<p>Ви можете додаватися до існуючих чатів, створювати власні, вести приватну переписку з іншими користувачами.</p>"      
 
   chats:
     index:
@@ -185,6 +185,9 @@ uk:
       moderator_chats_title: "Модератор чатів"
       user_chats_title: "Підписник чатів"
       my_chats_empty: "Поки немає таких Ваших чатів"
+    my_chats_search_form:
+      placeholder:
+        chat_name_search: "Назва чату містить"
 
   messages:
     message:
