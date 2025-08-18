@@ -43,7 +43,7 @@ gem 'thruster', '0.1.15', require: false
 # gem "image_processing", "~> 1.2"
 
 # A set of common locale data and translations to internationalize and/or localize your Rails applications
-gem 'rails-i18n', '8.0.1'
+gem 'rails-i18n', '8.0.2'
 
 # Flexible authentication solution for Rails with Warden
 gem 'devise', '4.9.4'
