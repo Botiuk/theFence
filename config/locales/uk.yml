@@ -7,7 +7,7 @@ uk:
     formats:
       default: "%a %d.%m.%Y, %H:%M"
       long: "%H:%M, %e.%m.%Y"
-      short: "%e %b, %H:%M"
+      short: "%e.%m, %H:%M"
       only_date_short: "%e %B"
 
   navigation:
@@ -173,6 +173,8 @@ uk:
         name: "введіть назву чату"
         description: "введіть опис чату (опис можна залишити пустим)"
     show:
+      messages_last_days_html: "Повідомлення за останні 7 днів, старіші доступні в %{chat_messages_archived}"
+      chat_messages_archived: "архіві"
       placeholder:
         message_text: "Введіть своє повідомлення"
       banned: "Чат забанено за порушення правил"
@@ -243,6 +245,8 @@ uk:
         invite_not_accepted: "Ваше запрошення до приватної переписки очікує підтвердження"
         invite: "Вас запросили до приватної переписки"
         other_user_bann: "Співрозмовник вас забанив"
+      private_messages_last_days_html: "Повідомлення за останні 7 днів, старіші доступні в %{private_messages_archived}"
+      private_messages_archived: "архіві"
     search_form:
       placeholder:
         user_email_search: "Нік користувача містить"

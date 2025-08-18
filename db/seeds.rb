@@ -50,7 +50,7 @@ when 'development'
     test_user_chat.update(user_role_in_chat: 'chat_admin')
   end
 
-  50.times do
+  350.times do
     Message.create(
       chat_id: chat_ids.sample,
       user_id: user_ids.sample,

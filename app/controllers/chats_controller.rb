@@ -20,7 +20,12 @@ class ChatsController < ApplicationController
 
   def show
     @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).last
-    @pagy, @messages = pagy(Message.includes(:chat).where(chat_id: @chat.id).order(:created_at), limit: 10)
+    messages = Message.includes(:chat).where(chat_id: @chat.id, created_at: 7.days.ago...).order(:created_at)
+    @pagy, @messages = if (messages.count.to_f / 10).ceil.positive?
+                         pagy(messages, page: params[:page] || (messages.count.to_f / 10).ceil, limit: 10)
+                       else
+                         pagy(messages, limit: 10)
+                       end
     @chat_invite = ChatInvite.where(chat_id: @chat.id).last if @chat.invite_type == 'with_invite'
     @chat_banned_user = ChatBannedUser.where(chat_id: @chat.id, banned_user_id: current_user.id).last
   end

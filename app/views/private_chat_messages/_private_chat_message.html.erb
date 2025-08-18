@@ -5,12 +5,13 @@
         <div id="<%= dom_id private_chat_message %>" class="card text-bg-warning bg-opacity-75 ms-3 my-1">
     <% end %>
             <div class="mx-2">
-                <div class="fw-light row">
-                    <div class="col text-start text-nowrap"><%= private_chat_message.user.email.split('@')[0] %></div>
-                    <div class="col text-end"><%= I18n.l(private_chat_message.created_at, format: :short) %> (<%= time_ago_in_words(private_chat_message.created_at) %> <%= t('.ago') %>)</div>
-                </div>
                 <div class="mb-1 pb-1">
-                    <%= private_chat_message.message_text %>
+                    <div class="row">
+                        <div class="col"><b><%= private_chat_message.user.email.split('@')[0] %>:</b> <%= private_chat_message.message_text %></div>
+                    </div>
+                    <div class="row">
+                        <div class="col text-end"><%= I18n.l(private_chat_message.created_at, format: :short) %> (<%= time_ago_in_words(private_chat_message.created_at) %> <%= t('.ago') %>)</div>
+                    </div>
                 </div>
             </div>
         </div>

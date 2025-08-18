@@ -9,6 +9,7 @@ Metrics/AbcSize:
     - 'app/controllers/chat_users_controller.rb'
     - 'app/controllers/chat_banned_users_controller.rb'
     - 'app/controllers/main_controller.rb'
+    - 'app/controllers/private_chats_controller.rb'
 
 Metrics/MethodLength:
   Exclude:
@@ -16,6 +17,7 @@ Metrics/MethodLength:
     - 'app/models/ability.rb'
     - 'app/controllers/chat_users_controller.rb'
     - 'app/controllers/chat_banned_users_controller.rb'
+    - 'app/controllers/private_chats_controller.rb'
 
 Metrics/CyclomaticComplexity:
   Exclude:

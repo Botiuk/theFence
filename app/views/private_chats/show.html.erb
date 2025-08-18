@@ -20,6 +20,10 @@
     <%= t('.private_chat_status.other_user_bann') %>
 <% end %>
 
+<div class="text-center">
+    <%= t('.private_messages_last_days_html', private_messages_archived: link_to(t('.private_messages_archived'), root_path)) %>
+</div>
+
 <% unless @private_chat_messages.empty? %>
     <div class="row" id="private_chat_messages">
         <%= turbo_stream_from @private_chat, "private_chat_messages" %>

@@ -18,9 +18,15 @@ class PrivateChatsController < ApplicationController
                   else
                     @private_chat.user_send
                   end
-    @pagy, @private_chat_messages = pagy(PrivateChatMessage.includes(:private_chat, :user)
-                                                           .where(private_chat_id: @private_chat.id)
-                                                           .order(:created_at), limit: 10)
+    private_messages = PrivateChatMessage.includes(:private_chat, :user)
+                                         .where(private_chat_id: @private_chat.id, created_at: 7.days.ago...)
+                                         .order(:created_at)
+    @pagy, @private_chat_messages = if (private_messages.count.to_f / 10).ceil.positive?
+                                      pagy(private_messages,
+                                           page: params[:page] || (private_messages.count.to_f / 10).ceil, limit: 10)
+                                    else
+                                      pagy(private_messages, limit: 10)
+                                    end
   end
 
   def create
