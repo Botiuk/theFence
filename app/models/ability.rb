@@ -8,7 +8,7 @@ class Ability
 
     return if user.blank?
 
-    can %i[index create my_chats], Chat
+    can %i[index create my_chats chat_archived_messages], Chat
     can :update, Chat do |chat|
       chat.active? && ChatUser.where(chat_id: chat.id, user_role_in_chat: 'chat_admin')
                               .pluck(:user_id).include?(user.id)

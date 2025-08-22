@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   get 'my_chats', to: 'chats#my_chats'
+  get 'chat_archived_messages', to: 'chats#chat_archived_messages'
 
   resources :chats, except: :destroy
   resources :chat_users, except: %i[show edit]

@@ -47,6 +47,13 @@ RSpec.describe 'Chats' do
       expect(response).to redirect_to(new_user_session_path)
       expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
     end
+
+    it 'cannot GET chat_archived_messages' do
+      chat = create(:chat)
+      get chat_archived_messages_path(id: chat.id)
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
+    end
   end
 
   describe 'registered user management' do
@@ -148,6 +155,29 @@ RSpec.describe 'Chats' do
     it 'cannot GET my_chats without filter params' do
       get my_chats_path
       expect(response).to redirect_to(chats_url)
+    end
+
+    it 'cannot GET chat_archived_messages if he not subscribed' do
+      chat = create(:chat)
+      get chat_archived_messages_path(id: chat.id)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
+    end
+
+    it 'can GET chat_archived_messages if he subscribed' do
+      chat = create(:chat)
+      create(:chat_user, chat_id: chat.id, user_id: test_user.id)
+      get chat_archived_messages_path(id: chat.id)
+      expect(response).to be_successful
+    end
+
+    it 'cannot GET chat_archived_messages if he is banned' do
+      chat = create(:chat)
+      create(:chat_user, chat_id: chat.id, user_id: test_user.id)
+      create(:chat_banned_user, chat_id: chat.id, banned_user_id: test_user.id)
+      get chat_archived_messages_path(id: chat.id)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
   end
 

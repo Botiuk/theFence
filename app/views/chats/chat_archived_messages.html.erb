@@ -1,0 +1,25 @@
+<% content_for(:title, "#{t('appname')}/#{@chat.name}") %>
+
+<div class="row mb-2">
+    <div class="col"><h4><%= t('.title') %> "<%= link_to @chat.name, chat_path(@chat), class: "text-reset" %>"</div>
+</div>
+
+<div>
+    <%= @chat.description %>
+</div>
+
+<%= render 'search_archived_messages_form' %>
+
+<% if @messages.present? %>
+    <div class="row" id="messages">
+        <% @messages.each do |message| %>
+            <%= render 'messages/message', message: message %>
+        <% end %>
+    </div>
+
+    <%= render 'shared/pagy' %>
+<% elsif params[:start_date].present? && params[:end_date].present? %>
+    <div class="mt-2 text-center fs-5"><%= t('.archived_messages_empty') %></div>
+<% else %>
+    <div class="mt-2 text-center fs-5"><%= t('.select_search_period') %></div>
+<% end %>

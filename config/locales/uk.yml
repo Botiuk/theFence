@@ -149,7 +149,7 @@ uk:
       login_welcom_html: "Щоб отримати доступ до чатів, будь ласка %{signup_link} або %{login_link} у існуючий профіль."
       signup_link: "зареєструйтесь"
       login_link: "ввійдіть"
-      about_the_fence_html: "<p>Ви можете додаватися до існуючих чатів, створювати власні, вести приватну переписку з іншими користувачами.</p>"      
+      about_the_fence_html: "<p>Ви можете додаватися до існуючих чатів, створювати власні, вести приватну переписку з іншими користувачами.</p>"
 
   chats:
     index:
@@ -190,6 +190,13 @@ uk:
     my_chats_search_form:
       placeholder:
         chat_name_search: "Назва чату містить"
+    chat_archived_messages:
+      title: "Архів повідомлень чату"
+      archived_messages_empty: "За вибраний період повідомлень не має"
+      select_search_period: "Виберіть період для пошуку повідомлень в архіві"
+    search_archived_messages_form:
+      start_date: "Від дати:"
+      end_date: "До дати:"
 
   messages:
     message:

@@ -59,11 +59,13 @@
     <% end %>
 <% end %>
 
-<div class="text-center">
-    <%= t('.messages_last_days_html', chat_messages_archived: link_to(t('.chat_messages_archived'), root_path)) %>
-</div>
-
 <% unless @messages.empty? %>
+    <% if @chat.created_at.to_date < (Date.today - 7.days) %>
+        <div class="text-center">
+            <%= t('.messages_last_days_html', chat_messages_archived: link_to(t('.chat_messages_archived'), chat_archived_messages_path(id: @chat.id))) %>
+        </div>
+    <% end %>
+
     <div class="row" id="messages">
         <%= turbo_stream_from @chat, "messages" %>
         <% @messages.each do |message| %>

@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 class ChatsController < ApplicationController
-  before_action :set_chat, only: %i[edit update show]
+  before_action :set_chat, only: %i[edit update show chat_archived_messages]
+  before_action :cheking_user_in_chat, only: %i[show chat_archived_messages]
   after_action :cheking_chat_invite, only: %i[create update]
   authorize_resource
 
@@ -20,14 +21,10 @@ class ChatsController < ApplicationController
 
   def show
     @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).last
-    messages = Message.includes(:chat).where(chat_id: @chat.id, created_at: 7.days.ago...).order(:created_at)
-    @pagy, @messages = if (messages.count.to_f / 10).ceil.positive?
-                         pagy(messages, page: params[:page] || (messages.count.to_f / 10).ceil, limit: 10)
-                       else
-                         pagy(messages, limit: 10)
-                       end
-    @chat_invite = ChatInvite.where(chat_id: @chat.id).last if @chat.invite_type == 'with_invite'
     @chat_banned_user = ChatBannedUser.where(chat_id: @chat.id, banned_user_id: current_user.id).last
+    messages = Message.includes(:chat).where(chat_id: @chat.id, created_at: 7.days.ago...).order(:created_at)
+    redirect_to_pagy_last_page(messages)
+    @chat_invite = ChatInvite.where(chat_id: @chat.id).last if @chat.invite_type == 'with_invite'
   end
 
   def new
@@ -65,6 +62,18 @@ class ChatsController < ApplicationController
     end
   end
 
+  def chat_archived_messages
+    redirect_to root_path, alert: t('alert.cancan_access_denied') if @chat_user.blank? || @chat_banned_user.present?
+    return unless params[:start_date].present? && params[:end_date].present?
+
+    if params[:start_date] > params[:end_date]
+      params[:start_date], params[:end_date] = params[:end_date], params[:start_date]
+    end
+    messages = Message.includes(:chat).where(chat_id: @chat.id,
+                                             created_at: params[:start_date]..params[:end_date]).order(:created_at)
+    redirect_to_pagy_last_page(messages)
+  end
+
   private
 
   def cheking_chat_invite
@@ -86,11 +95,25 @@ class ChatsController < ApplicationController
     end
   end
 
+  def redirect_to_pagy_last_page(messages)
+    @pagy, @messages = if (messages.count.to_f / 10).ceil.positive?
+                         pagy(messages, page: params[:page] || (messages.count.to_f / 10).ceil, limit: 10)
+                       else
+                         pagy(messages, limit: 10)
+                       end
+  end
+
+  def cheking_user_in_chat
+    @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).last
+    @chat_banned_user = ChatBannedUser.where(chat_id: @chat.id, banned_user_id: current_user.id).last
+  end
+
   def set_chat
     @chat = Chat.find(params[:id])
   end
 
   def chat_params
-    params.expect(chat: %i[name description chat_type invite_type message_type chat_status filter search])
+    params.expect(chat: %i[name description chat_type invite_type message_type chat_status filter search start_date
+                           end_date])
   end
 end
