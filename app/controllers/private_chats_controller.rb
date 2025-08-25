@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 class PrivateChatsController < ApplicationController
-  before_action :set_private_chat, only: %i[update show destroy]
+  before_action :set_private_chat, only: %i[update show destroy private_chat_archived_messages]
+  before_action :set_other_user, only: %i[show private_chat_archived_messages]
   authorize_resource
 
   def index
@@ -21,12 +22,7 @@ class PrivateChatsController < ApplicationController
     private_messages = PrivateChatMessage.includes(:private_chat, :user)
                                          .where(private_chat_id: @private_chat.id, created_at: 7.days.ago...)
                                          .order(:created_at)
-    @pagy, @private_chat_messages = if (private_messages.count.to_f / 10).ceil.positive?
-                                      pagy(private_messages,
-                                           page: params[:page] || (private_messages.count.to_f / 10).ceil, limit: 10)
-                                    else
-                                      pagy(private_messages, limit: 10)
-                                    end
+    redirect_to_pagy_last_page(private_messages)
   end
 
   def create
@@ -50,7 +46,37 @@ class PrivateChatsController < ApplicationController
     redirect_to private_chats_path, notice: t('notice.destroy.private_chat')
   end
 
+  def private_chat_archived_messages
+    return unless params[:start_date].present? && params[:end_date].present?
+
+    if params[:start_date] > params[:end_date]
+      params[:start_date], params[:end_date] = params[:end_date], params[:start_date]
+    end
+    private_messages = PrivateChatMessage.includes(:private_chat, :user)
+                                         .where(private_chat_id: @private_chat.id)
+                                         .where(created_at: params[:start_date]..params[:end_date])
+                                         .order(:created_at)
+    redirect_to_pagy_last_page(private_messages)
+  end
+
   private
+
+  def set_other_user
+    @other_user = if @private_chat.user_send_id == current_user.id
+                    @private_chat.user_received
+                  else
+                    @private_chat.user_send
+                  end
+  end
+
+  def redirect_to_pagy_last_page(private_messages)
+    @pagy, @private_chat_messages = if (private_messages.count.to_f / 10).ceil.positive?
+                                      pagy(private_messages,
+                                           page: params[:page] || (private_messages.count.to_f / 10).ceil, limit: 10)
+                                    else
+                                      pagy(private_messages, limit: 10)
+                                    end
+  end
 
   def set_private_chat
     @private_chat = PrivateChat.find(params[:id])

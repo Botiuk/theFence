@@ -14,6 +14,7 @@ Rails.application.routes.draw do
 
   get 'my_chats', to: 'chats#my_chats'
   get 'chat_archived_messages', to: 'chats#chat_archived_messages'
+  get 'private_chat_archived_messages', to: 'private_chats#private_chat_archived_messages'
 
   resources :chats, except: :destroy
   resources :chat_users, except: %i[show edit]

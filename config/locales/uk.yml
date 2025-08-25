@@ -257,6 +257,13 @@ uk:
     search_form:
       placeholder:
         user_email_search: "Нік користувача містить"
+    private_chat_archived_messages:
+      title: "Архів повідомлень переписки з"
+      private_archived_messages_empty: "За вибраний період повідомлень не має"
+      select_search_period: "Виберіть період для пошуку повідомлень в архіві"
+    search_private_archived_messages_form:
+      start_date: "Від дати:"
+      end_date: "До дати:"
 
   private_chat_messages:
     private_chat_message:

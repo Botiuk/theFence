@@ -23,6 +23,13 @@ RSpec.describe 'PrivateChats' do
       expect(response).to redirect_to(new_user_session_path)
       expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
     end
+
+    it 'cannot GET private_chat_archived_messages' do
+      private_chat = create(:private_chat)
+      get private_chat_archived_messages_path(id: private_chat.id)
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:alert]).to include I18n.t('devise.failure.unauthenticated')
+    end
   end
 
   describe 'registered user management' do
@@ -98,6 +105,14 @@ RSpec.describe 'PrivateChats' do
       expect(flash[:notice]).to include(I18n.t('notice.destroy.private_chat'))
     end
 
+    it 'cannot DELETE destroy private_chat in wich he is user_send and invite acepted' do
+      private_chat = create(:private_chat, user_send_id: test_user.id,
+                                           received_user_status: %w[received_active send_block].sample)
+      delete private_chat_path(private_chat)
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
+    end
+
     it 'cannot DELETE destroy to private_chat in wich he is user_received and invite not acepted' do
       private_chat = create(:private_chat, user_received_id: test_user.id)
       delete private_chat_path(private_chat)
@@ -112,12 +127,23 @@ RSpec.describe 'PrivateChats' do
       expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
     end
 
-    it 'cannot DELETE destroy private_chat in wich he is user_send and invite acepted' do
-      private_chat = create(:private_chat, user_received_id: test_user.id,
-                                           received_user_status: %w[received_active send_block].sample)
-      delete private_chat_path(private_chat)
+    it 'cannot GET private_chat_archived_messages if he not participant' do
+      private_chat = create(:private_chat)
+      get private_chat_archived_messages_path(id: private_chat.id)
       expect(response).to redirect_to(root_path)
       expect(flash[:alert]).to include I18n.t('alert.cancan_access_denied')
+    end
+
+    it 'can GET chat_archived_messages if he is user_send' do
+      private_chat = create(:private_chat, user_send_id: test_user.id)
+      get private_chat_archived_messages_path(id: private_chat.id)
+      expect(response).to be_successful
+    end
+
+    it 'can GET chat_archived_messages if he is user_received' do
+      private_chat = create(:private_chat, user_received_id: test_user.id)
+      get private_chat_archived_messages_path(id: private_chat.id)
+      expect(response).to be_successful
     end
   end
 end

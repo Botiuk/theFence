@@ -1,0 +1,19 @@
+<%= form_tag(private_chat_archived_messages_path, :method => "get", class: "row g-3 align-items-center") do %>
+    <div class="col-auto">
+        <%= label_tag(:start_date, t('.start_date'), class: "form-label") %>
+    </div>
+    <div class="col-auto">
+        <%= date_field_tag(:start_date, params[:start_date], value: params[:start_date] || @private_chat.created_at.to_date, min: @private_chat.created_at.to_date, max: Date.today, class: "form-control text-center")  %>
+    </div>
+    <div class="col-auto">
+        <%= label_tag(:end_date, t('.end_date'), class: "form-label") %>
+    </div>
+    <div class="col-auto">
+        <%= date_field_tag(:end_date, params[:end_date], value: params[:end_date] || Date.today, min: @private_chat.created_at.to_date, max: Date.today, class: "form-control text-center")  %>
+    </div>
+    <div class="col-auto">
+        <%= button_tag(type: "submit", name: "id", value: @private_chat.id, class: "btn btn-outline-info") do %>
+            <i class="bi bi-search"></i> <%= t('button.search') %>
+        <% end %>
+    </div>
+<% end %>
