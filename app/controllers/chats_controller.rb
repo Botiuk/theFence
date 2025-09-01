@@ -23,7 +23,7 @@ class ChatsController < ApplicationController
     @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).last
     @chat_banned_user = ChatBannedUser.where(chat_id: @chat.id, banned_user_id: current_user.id).last
     messages = Message.includes(:chat).where(chat_id: @chat.id, created_at: 7.days.ago...).order(:created_at)
-    redirect_to_pagy_last_page(messages)
+    @pagy, @messages = redirect_to_pagy_last_page(messages)
     @chat_invite = ChatInvite.where(chat_id: @chat.id).last if @chat.invite_type == 'with_invite'
   end
 
@@ -64,14 +64,10 @@ class ChatsController < ApplicationController
 
   def chat_archived_messages
     redirect_to root_path, alert: t('alert.cancan_access_denied') if @chat_user.blank? || @chat_banned_user.present?
-    return unless params[:start_date].present? && params[:end_date].present?
-
-    if params[:start_date] > params[:end_date]
-      params[:start_date], params[:end_date] = params[:end_date], params[:start_date]
-    end
+    dates_of_archived_messages(params[:start_date], params[:end_date])
     messages = Message.includes(:chat).where(chat_id: @chat.id,
                                              created_at: params[:start_date]..params[:end_date]).order(:created_at)
-    redirect_to_pagy_last_page(messages)
+    @pagy, @messages = redirect_to_pagy_last_page(messages)
   end
 
   private
@@ -93,14 +89,6 @@ class ChatsController < ApplicationController
     else
       @pagy, @chats = pagy(Chat.filter_chats(current_user.id, user_role), limit: 30)
     end
-  end
-
-  def redirect_to_pagy_last_page(messages)
-    @pagy, @messages = if (messages.count.to_f / 10).ceil.positive?
-                         pagy(messages, page: params[:page] || (messages.count.to_f / 10).ceil, limit: 10)
-                       else
-                         pagy(messages, limit: 10)
-                       end
   end
 
   def cheking_user_in_chat

@@ -20,13 +20,13 @@
     <%= t('.private_chat_status.other_user_bann') %>
 <% end %>
 
-<% unless @private_chat_messages.empty? %>
-    <% if @private_chat.created_at.to_date < (Date.today - 7.days) %>
-        <div class="text-center">
-            <%= t('.private_messages_last_days_html', private_messages_archived: link_to(t('.private_messages_archived'), private_chat_archived_messages_path(id: @private_chat.id))) %>
-        </div>
-    <% end %>
+<% if @private_chat.created_at.to_date < (Date.today - 7.days) %>
+    <div class="text-center">
+        <%= t('.private_messages_last_days_html', private_messages_archived: link_to(t('.private_messages_archived'), private_chat_archived_messages_path(id: @private_chat.id))) %>
+    </div>
+<% end %>
 
+<% unless @private_chat_messages.empty? %>
     <div class="row" id="private_chat_messages">
         <%= turbo_stream_from @private_chat, "private_chat_messages" %>
         <% @private_chat_messages.each do |private_chat_message| %>

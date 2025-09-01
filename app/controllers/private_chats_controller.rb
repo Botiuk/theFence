@@ -22,7 +22,7 @@ class PrivateChatsController < ApplicationController
     private_messages = PrivateChatMessage.includes(:private_chat, :user)
                                          .where(private_chat_id: @private_chat.id, created_at: 7.days.ago...)
                                          .order(:created_at)
-    redirect_to_pagy_last_page(private_messages)
+    @pagy, @private_chat_messages = redirect_to_pagy_last_page(private_messages)
   end
 
   def create
@@ -47,16 +47,12 @@ class PrivateChatsController < ApplicationController
   end
 
   def private_chat_archived_messages
-    return unless params[:start_date].present? && params[:end_date].present?
-
-    if params[:start_date] > params[:end_date]
-      params[:start_date], params[:end_date] = params[:end_date], params[:start_date]
-    end
+    dates_of_archived_messages(params[:start_date], params[:end_date])
     private_messages = PrivateChatMessage.includes(:private_chat, :user)
                                          .where(private_chat_id: @private_chat.id)
                                          .where(created_at: params[:start_date]..params[:end_date])
                                          .order(:created_at)
-    redirect_to_pagy_last_page(private_messages)
+    @pagy, @private_chat_messages = redirect_to_pagy_last_page(private_messages)
   end
 
   private
@@ -67,15 +63,6 @@ class PrivateChatsController < ApplicationController
                   else
                     @private_chat.user_send
                   end
-  end
-
-  def redirect_to_pagy_last_page(private_messages)
-    @pagy, @private_chat_messages = if (private_messages.count.to_f / 10).ceil.positive?
-                                      pagy(private_messages,
-                                           page: params[:page] || (private_messages.count.to_f / 10).ceil, limit: 10)
-                                    else
-                                      pagy(private_messages, limit: 10)
-                                    end
   end
 
   def set_private_chat
