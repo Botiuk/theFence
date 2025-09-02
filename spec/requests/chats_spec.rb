@@ -226,5 +226,11 @@ RSpec.describe 'Chats' do
       expect(response).to redirect_to(chat_url(chat))
       expect(flash[:notice]).to include(I18n.t('notice.update.chat'))
     end
+
+    it 'can GET chat_archived_messages' do
+      chat = create(:chat)
+      get chat_archived_messages_path(id: chat.id)
+      expect(response).to be_successful
+    end
   end
 end

@@ -20,7 +20,7 @@
     <%= t('.private_chat_status.other_user_bann') %>
 <% end %>
 
-<% if @private_chat.created_at.to_date < (Date.today - 7.days) %>
+<% if @private_chat.created_at.to_date < (Date.today - 7.days) && @private_chat.received_user_status != 'invite_private_chat' %>
     <div class="text-center">
         <%= t('.private_messages_last_days_html', private_messages_archived: link_to(t('.private_messages_archived'), private_chat_archived_messages_path(id: @private_chat.id))) %>
     </div>

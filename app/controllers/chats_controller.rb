@@ -63,7 +63,9 @@ class ChatsController < ApplicationController
   end
 
   def chat_archived_messages
-    redirect_to root_path, alert: t('alert.cancan_access_denied') if @chat_user.blank? || @chat_banned_user.present?
+    if @current_user.user? && (@chat_user.blank? || @chat_banned_user.present?)
+      redirect_to root_path, alert: t('alert.cancan_access_denied')
+    end
     dates_of_archived_messages(params[:start_date], params[:end_date])
     messages = Message.includes(:chat).where(chat_id: @chat.id,
                                              created_at: params[:start_date]..params[:end_date]).order(:created_at)
