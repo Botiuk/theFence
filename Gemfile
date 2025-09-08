@@ -68,7 +68,7 @@ group :development, :test do
   # Testing framework
   gem 'rspec-rails', '8.0.2'
   # Fixtures replacement with a straightforward definition syntax
-  gem 'factory_bot_rails', '6.5.0'
+  gem 'factory_bot_rails', '6.5.1'
   # Library for generating fake data
   gem 'faker', '3.5.2'
 end
