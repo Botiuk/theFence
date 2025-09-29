@@ -83,7 +83,7 @@ group :development do
   # RuboCop is a Ruby code style checking and code formatting tool.
   gem 'rubocop', '1.80.1', require: false
   # Automatic Rails code style checking tool.
-  gem 'rubocop-rails', '2.33.3', require: false
+  gem 'rubocop-rails', '2.33.4', require: false
   # A collection of RuboCop cops to check for performance optimizations in Ruby code.
   gem 'rubocop-performance', '1.25.0', require: false
   # Code style checking for RSpec files
