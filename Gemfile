@@ -56,7 +56,7 @@ gem 'cancancan', '3.6.1'
 gem 'pagy', '9.4.0'
 
 # Advanced searching
-gem 'ransack', '4.3.0'
+gem 'ransack', '4.4.1'
 
 # Operational controls for Active Job
 gem 'mission_control-jobs', '1.1.0'
