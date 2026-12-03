@@ -34,7 +34,7 @@
                     </div>
                 <% end %>
                 <div class="fw-light row">
-                    <div class="col text-start text-nowrap"><i class="bi bi-people-fill"></i> <%= chat.chat_users.count %></div>
+                    <div class="col text-start text-nowrap"><i class="bi bi-people-fill"></i> <%= chat.chat_users.size %></div>
                     <div class="col text-end">
                         <% if (cannot? :show, chat ) && chat.active? && chat.free? %>
                             <% if @user_banned_in_chats.include?(chat.id) %>

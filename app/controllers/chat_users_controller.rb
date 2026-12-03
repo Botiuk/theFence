@@ -6,7 +6,7 @@ class ChatUsersController < ApplicationController
 
   def index
     if params[:chat_id].present?
-      @chat = Chat.find(params[:chat_id])
+      @chat = Chat.find(params.expect(:chat_id))
       chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id,
                                  user_role_in_chat: %w[chat_admin chat_moderator]).last
       if chat_user.present?
@@ -24,7 +24,7 @@ class ChatUsersController < ApplicationController
 
   def new
     if params[:chat_id].present?
-      @chat = Chat.find(params[:chat_id])
+      @chat = Chat.find(params.expect(:chat_id))
       user_in_chat = ChatUser.where(user_id: current_user.id, chat_id: params[:chat_id]).last
       if user_in_chat.present?
         redirect_to @chat, notice: t('notice.chat_user_exist')
@@ -52,7 +52,7 @@ class ChatUsersController < ApplicationController
     if @chat_user.save
       redirect_to chat_path(@chat), notice: t('notice.create.chat_user')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -60,7 +60,7 @@ class ChatUsersController < ApplicationController
     if @chat_user.update(chat_user_params)
       redirect_to chat_user_path(id: @chat_user.chat_id), notice: t('notice.update.chat_user')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -85,7 +85,7 @@ class ChatUsersController < ApplicationController
   end
 
   def set_chat_user
-    @chat_user = ChatUser.find(params[:id])
+    @chat_user = ChatUser.find(params.expect(:id))
   end
 
   def chat_user_params

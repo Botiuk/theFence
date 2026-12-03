@@ -11,7 +11,7 @@ class DeletedChatsController < ApplicationController
       chat.update(chat_status: 'archived')
       redirect_to my_chats_path(filter: 'admin'), notice: t('notice.create.deleted_chat')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -25,7 +25,7 @@ class DeletedChatsController < ApplicationController
   private
 
   def set_deleted_chat
-    @deleted_chat = DeletedChat.find(params[:id])
+    @deleted_chat = DeletedChat.find(params.expect(:id))
   end
 
   def deleted_chat_params

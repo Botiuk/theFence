@@ -17,7 +17,7 @@ class ChatInvitesController < ApplicationController
     if @chat_invite.update(chat_invite_params)
       redirect_to chat_path(id: @chat_invite.chat_id), notice: t('notice.update.chat_invite')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -30,7 +30,7 @@ class ChatInvitesController < ApplicationController
   private
 
   def set_chat_invite
-    @chat_invite = ChatInvite.find(params[:id])
+    @chat_invite = ChatInvite.find(params.expect(:id))
   end
 
   def chat_invite_params

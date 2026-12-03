@@ -16,7 +16,7 @@ class MessagesController < ApplicationController
     @message.user_id = current_user.id
     @message.save
     @chat = Chat.find(@message.chat_id)
-    redirect_back(fallback_location: chat_path(@chat))
+    redirect_back_or_to(chat_path(@chat))
   end
 
   def destroy
@@ -28,7 +28,7 @@ class MessagesController < ApplicationController
   private
 
   def set_message
-    @message = Message.find(params[:id])
+    @message = Message.find(params.expect(:id))
   end
 
   def message_params

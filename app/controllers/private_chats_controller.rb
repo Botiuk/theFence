@@ -66,7 +66,7 @@ class PrivateChatsController < ApplicationController
   end
 
   def set_private_chat
-    @private_chat = PrivateChat.find(params[:id])
+    @private_chat = PrivateChat.find(params.expect(:id))
   end
 
   def private_chat_params

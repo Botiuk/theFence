@@ -22,7 +22,7 @@ class ChatsController < ApplicationController
   def show
     @chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id).last
     @chat_banned_user = ChatBannedUser.where(chat_id: @chat.id, banned_user_id: current_user.id).last
-    messages = Message.includes(:chat).where(chat_id: @chat.id, created_at: 7.days.ago...).order(:created_at)
+    messages = Message.includes(:chat, :user).where(chat_id: @chat.id, created_at: 7.days.ago...).order(:created_at)
     @pagy, @messages = redirect_to_pagy_last_page(messages)
     @chat_invite = ChatInvite.where(chat_id: @chat.id).last if @chat.invite_type == 'with_invite'
   end
@@ -39,7 +39,7 @@ class ChatsController < ApplicationController
       ChatUser.create(chat_id: @chat.id, user_id: current_user.id, user_role_in_chat: 'chat_admin')
       redirect_to chat_path(@chat), notice: t('notice.create.chat')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -47,7 +47,7 @@ class ChatsController < ApplicationController
     if @chat.update(chat_params)
       redirect_to chat_path(@chat), notice: t('notice.update.chat')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -99,7 +99,7 @@ class ChatsController < ApplicationController
   end
 
   def set_chat
-    @chat = Chat.find(params[:id])
+    @chat = Chat.find(params.expect(:id))
   end
 
   def chat_params

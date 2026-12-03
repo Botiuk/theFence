@@ -6,7 +6,7 @@ class ChatBannedUsersController < ApplicationController
 
   def index
     if params[:chat_id].present?
-      @chat = Chat.find(params[:chat_id])
+      @chat = Chat.find(params.expect(:chat_id))
       chat_user = ChatUser.where(chat_id: @chat.id, user_id: current_user.id,
                                  user_role_in_chat: %w[chat_admin chat_moderator]).last
       if chat_user.present?
@@ -22,8 +22,8 @@ class ChatBannedUsersController < ApplicationController
 
   def new
     if params[:chat_id].present? && params[:banned_user_id].present?
-      @chat = Chat.find(params[:chat_id])
-      @banned_user = User.find(params[:banned_user_id])
+      @chat = Chat.find(params.expect(:chat_id))
+      @banned_user = User.find(params.expect(:banned_user_id))
       @chat_banned_user = ChatBannedUser.new
     else
       redirect_to chats_path
@@ -39,7 +39,7 @@ class ChatBannedUsersController < ApplicationController
       Message.where(chat_id: @chat_banned_user.chat_id, user_id: @chat_banned_user.banned_user_id).find_each(&:destroy)
       redirect_to chat_path(@chat), notice: t('notice.create.chat_banned_user')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -52,7 +52,7 @@ class ChatBannedUsersController < ApplicationController
   private
 
   def set_chat_banned_user
-    @chat_banned_user = ChatBannedUser.find(params[:id])
+    @chat_banned_user = ChatBannedUser.find(params.expect(:id))
   end
 
   def chat_banned_user_params

@@ -8,7 +8,7 @@ class PrivateChatMessagesController < ApplicationController
     @private_chat_message.user_id = current_user.id
     @private_chat_message.save
     @private_chat = PrivateChat.find(@private_chat_message.private_chat_id)
-    redirect_back(fallback_location: private_chat_path(@private_chat))
+    redirect_back_or_to(private_chat_path(@private_chat))
   end
 
   private
